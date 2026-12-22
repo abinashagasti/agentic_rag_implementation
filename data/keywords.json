@@ -1,0 +1,74 @@
+{
+  "bakolas_2021": [
+    "target‑defense game",
+    "compact convex target set (convex safe region)",
+    "differential game",
+    "barrier surface (separatrix)",
+    "game of kind",
+    "game of degree",
+    "optimal state‑feedback strategies",
+    "value function",
+    "capture game",
+    "attack game"
+  ],
+  "hexner_1979": [
+    "differential games",
+    "incomplete information",
+    "homing problem",
+    "Riccati equations",
+    "optimal strategies",
+    "value of the game",
+    "asymmetric information",
+    "control signals",
+    "subjective probability distribution",
+    "target pursuit"
+  ],
+  "lee_2024": [
+    "target guarding games",
+    "heterogeneous attackers",
+    "weighted proximity objective (weighted sum)",
+    "single defender pursuit",
+    "multi‑agent pursuit–evasion",
+    "geometric equilibrium strategies (geometric solution)",
+    "nonconvex optimization (parametric optimization)",
+    "cooperative attacker behavior",
+    "speed‑ratio heterogeneity (speed diversity)",
+    "value of the game"
+  ],
+  "mohanan_2019": [
+    "target guarding problem (TGP)",
+    "pursuit‑evasion game",
+    "command to optimal interception point (COIP) guidance law",
+    "real‑time implementation",
+    "autonomous mobile robots",
+    "ranging sensor navigation (GPS alternative)",
+    "lookup‑table algorithm (precomputed table)",
+    "dominance region (capture zone)",
+    "optimal pursuer strategy",
+    "suboptimal evader behavior"
+  ],
+  "mohanan_2020": [
+    "Target Guarding Problem (TGP)",
+    "pursuit‑evasion game",
+    "noisy measurements (measurement noise)",
+    "Extended Kalman Filter (EKF)",
+    "dominance region (capture locus)",
+    "real‑time strategy",
+    "evader state estimation (position‑speed estimation)",
+    "win probability (probability of capture)",
+    "mobile robot implementation (robotic test‑bed)",
+    "optimal interception point"
+  ],
+  "shima_2013": [
+    "bearings‑only guidance",
+    "differential game (pursuit‑evasion)",
+    "observability analysis",
+    "Kalman filter eigenvalue metric",
+    "collision‑course (collision triangle)",
+    "augmented proportional navigation (APN)",
+    "range unobservability (range‑blind)",
+    "stochastic guidance strategy",
+    "miss‑distance performance",
+    "target maneuver estimation"
+  ]
+}

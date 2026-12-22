@@ -1,0 +1,22 @@
+# Direct dependencies only. Exact versions of everything are pinned in uv.lock.
+# Install with: uv add -r requirements.txt
+
+# Parsing: PDF -> Markdown, keeping section headings
+pymupdf4llm
+
+# Hybrid search: local embeddings + vector store + keyword (BM25) search
+sentence-transformers
+chromadb
+rank-bm25
+
+# Agent: orchestration graph + LLM with tool calling (Groq API or local Ollama)
+langgraph
+langchain-core
+langchain-groq
+langchain-ollama
+
+# Tool graph (which tool can follow which)
+networkx
+
+# Loads GROQ_API_KEY from .env
+python-dotenv

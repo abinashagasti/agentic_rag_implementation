@@ -1,0 +1,24 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Secrets
+.env
+
+# Papers (personal research, keep out of git)
+data/**/*.pdf
+
+# macOS
+.DS_Store
+
+# Text extracted from the papers (regenerate with parse.py)
+data/parsed/*.json
+data/*.json
+data/chroma/
