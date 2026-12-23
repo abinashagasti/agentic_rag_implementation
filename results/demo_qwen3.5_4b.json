@@ -1,0 +1,1369 @@
+{
+  "How much faster is the reformulated COIP guidance law than the original one?": {
+    "question": "How much faster is the reformulated COIP guidance law than the original one?",
+    "correct": [
+      "mohanan_2019/VII-A/3",
+      "mohanan_2019/X/0"
+    ],
+    "plain": {
+      "answer": "The reformulated COIP guidance law is approximately 1.8 times faster than the original version, based on simulation trials over 100 runs. In general, this speedup matters because modern embedded systems often lack powerful processors, requiring efficient algorithms for real-time decision making in pursuit-evasion scenarios. The paper explains that the original law relies heavily on trigonometric functions which are computationally expensive, whereas the reformulated version replaces these with basic operations like addition and multiplication. Specifically, simulations on an Intel Skylake CPU showed the original law took around 258 clock cycles while the new one required only 143 cycles. This reduction in computational load allows for faster execution times, making the guidance law more suitable for deployment in remote or mobile systems where processing power is limited [mohanan_2019, Section VII-A].",
+      "chunks": [
+        {
+          "chunk_id": "mohanan_2019/VII-A/0",
+          "text": "In order to verify the improved speed of computations for the reformulated COIP law, all three implementations of the law (the original COIP law (1)–(8), the reformulated COIP law [9), (10), and (30)–(32), and the lookup table], are compared here.\nSince most of these algorithms are used in remote or mobile embedded systems, computations involving trigonometric functions are carried out using lookup tables, instead of\nTABLE I\nBASIC COMPUTATIONS IN THE ORIGINAL COIP LAW\nTABLE II\nBASIC COMPUTATIONS IN THE REFORMULATED COIP LAW math libraries. Hence, only basic operations, namely, addition (subtraction), multiplication, division, and square roots are considered for comparison purposes.\nThe basic computations involved in the original and the reformulated laws are summarized in Tables I and II, respectively. The number of computations involved was determined as discussed in the following.\n- 1) Equations (1) and (2) each consist of two addition operations, one along the x coordinate and another along the y coordinate.\n- 2) Each evaluation of a vector magnitude, such as in (4) and (6), consists of one square root operation, two multiplications, and one addition.",
+          "score": 0.726417601108551,
+          "next_id": "mohanan_2019/VII-A/1",
+          "title": "Toward Real-Time Autonomous Target Area Protection: Theory and Implementation",
+          "path": "VII. PERFORMANCE COMPARISON AND DISCUSSION > A. Comparison of Computation Speeds",
+          "prev_id": "mohanan_2019/VI/4",
+          "section_id": "VII-A",
+          "paper_id": "mohanan_2019"
+        },
+        {
+          "chunk_id": "mohanan_2019/VII-A/3",
+          "text": "Simulations are run on the Intel “Skylake” Core i7-6700 CPU. This processor takes 3 clock cycles for addition, 5 clock cycles for multiplication, 7–27 clock cycles for division and 27 clock cycles for square root [15]. An average value of 17 clock cycles is assumed for the division process in the comparisons. Thus, the original COIP law takes around 258 clock cycles, while the reformulated takes only 143 clock cycles.\nThe experiments involved 100 trials of recording the computational time for all the three different implementations of the COIP guidance law, in MATLAB. Note from Fig. 3 that the new algorithm and the lookup table is about 1.8 times and 6.7 times faster than the original COIP, respectively.",
+          "score": 0.7082821130752563,
+          "section_id": "VII-A",
+          "title": "Toward Real-Time Autonomous Target Area Protection: Theory and Implementation",
+          "next_id": "mohanan_2019/VII-B/0",
+          "prev_id": "mohanan_2019/VII-A/2",
+          "paper_id": "mohanan_2019",
+          "path": "VII. PERFORMANCE COMPARISON AND DISCUSSION > A. Comparison of Computation Speeds"
+        },
+        {
+          "chunk_id": "mohanan_2019/VII-A/2",
+          "text": "where CT x and CT y denote the x and y coordinates, respectively, of^−→ CT, while the y coordinate CI y is (33) with CI x , CT x , and CT y replaced by CI y, CT y , and CT x , respectively. Observe that CI x involves one addition (in the denominator), three multiplications (two in the denominator and one in the numerator), one division (for the entire fraction), and one square root, while CI y involves only one multiplication, as the quantity inside the brackets has already been computed. Hence, the total number of computations for^−→ CI is one addition, four multiplications, one division, and one square root. This process has been followed for other equations as well.\nFig. 3. Comparison of the computational times for the three different implementations of COIP guidance law over 100 trials.",
+          "score": 0.6937777400016785,
+          "paper_id": "mohanan_2019",
+          "prev_id": "mohanan_2019/VII-A/1",
+          "title": "Toward Real-Time Autonomous Target Area Protection: Theory and Implementation",
+          "next_id": "mohanan_2019/VII-A/3",
+          "path": "VII. PERFORMANCE COMPARISON AND DISCUSSION > A. Comparison of Computation Speeds",
+          "section_id": "VII-A"
+        },
+        {
+          "chunk_id": "mohanan_2019/VI/1",
+          "text": "In △ CPI, using the cosine rule\nPI 2 = CI 2 + PC 2 − 2 . CI.PC . cos ψ = R 2 + PC 2 − 2 .R. PC . cos ψ. (15) (15) by R 2 , it is seen that = 1 + − 2 cos ψ. (16) Let PI R 2 PC R 2 PC R\nDividing (15) by R^2 , it is seen that\nUsing (12) and (13)\nPC (17) R = k 1 1\nand therefore, (16) becomes\n= 1 + 1 − 2 cos ψ. (18) PI R 2 k 1 2 k 1\nSubstituting (25) into (20)\nsin 2 θ sin 2 ψ = 1 + k 1 2 2 − k 2 2 cos θ k 2 2 sin2 θ = (26) k 2 2 − 2 k 2 cos θ + 1\nk 3 = k 2 2 − 2 k 2 cos θ + 1 . (27)\nTherefore, (26) becomes\n2 sin2 θ sin 2 ψ = k 2 . (28) k 3\nSubstituting (28) into (19)",
+          "score": 0.686598539352417,
+          "title": "Toward Real-Time Autonomous Target Area Protection: Theory and Implementation",
+          "section_id": "VI",
+          "next_id": "mohanan_2019/VI/2",
+          "prev_id": "mohanan_2019/VI/0",
+          "path": "VI. REFORMULATING THE COIP GUIDANCE LAW",
+          "paper_id": "mohanan_2019"
+        },
+        {
+          "chunk_id": "mohanan_2019/I/3",
+          "text": "This brief is organized as follows. In Section II problems that are closely related to TGP are discussed. In Section III existing solutions to the TGP are presented. In Section IV, the expressions for the COIP guidance law derived in [1] are presented. In Section V, the problem statement and the contributions of this brief are made clear. A real-time implementable form of the COIP law is derived in Section VI. A comparison of the computation speeds of the original COIP, the reformulated COIP, and its lookup table implementation is presented in Section VII-A. Sections VII-B and VII-C provide details on the suitability of the reformulated law for real time autonomous agents. Section VIII presents experiments that validate the reformulated COIP and the corresponding lookup table implementation. In Section IX, the case where the target T lies in the evader E ’s dominance region is analyzed and an optimal guidance law for the pursuer P is derived. This brief concludes with a discussion of the results in Section X.",
+          "score": 0.6832081079483032,
+          "prev_id": "mohanan_2019/I/2",
+          "next_id": "mohanan_2019/II/0",
+          "paper_id": "mohanan_2019",
+          "title": "Toward Real-Time Autonomous Target Area Protection: Theory and Implementation",
+          "path": "I. INTRODUCTION",
+          "section_id": "I"
+        }
+      ],
+      "parts": {
+        "speed-up": true
+      }
+    },
+    "agent": {
+      "answer": "The reformulated COIP guidance law is approximately 1.8 times faster than the original version when implemented on standard hardware.\n\nIn general, this speedup matters because modern autonomous agents often run on resource-constrained embedded systems where processing power and battery life are limited. The paper explains that the original law requires complex trigonometric functions like sine and cosine, which are computationally expensive to calculate from scratch using math libraries. To fix this, the authors reformulated the guidance law so it only relies on basic operations: addition, multiplication, division, and square roots. They further optimized this by pre-calculating certain values into lookup tables, avoiding repeated calculations during real-time control loops.\n\nSpecifically, the original implementation took an average of 258 clock cycles per step, while the reformulated version dropped to just 143 clock cycles. This reduction was achieved because the new method avoids expensive trigonometric evaluations by expressing angles and magnitudes using simpler algebraic relationships derived from geometric rules like the cosine rule. The authors also noted that since sensor data is updated frequently, some intermediate values can be reused across steps rather than recalculated, further reducing overhead.\n\nThis improvement allows the guidance law to run more efficiently on mobile robots or drones without sacrificing performance, making it suitable for real-time autonomous pursuit-evasion scenarios where delays could lead to mission failure.",
+      "chunks": [
+        {
+          "chunk_id": "mohanan_2019/VII-A/0",
+          "text": "In order to verify the improved speed of computations for the reformulated COIP law, all three implementations of the law (the original COIP law (1)–(8), the reformulated COIP law [9), (10), and (30)–(32), and the lookup table], are compared here.\nSince most of these algorithms are used in remote or mobile embedded systems, computations involving trigonometric functions are carried out using lookup tables, instead of\nTABLE I\nBASIC COMPUTATIONS IN THE ORIGINAL COIP LAW\nTABLE II\nBASIC COMPUTATIONS IN THE REFORMULATED COIP LAW math libraries. Hence, only basic operations, namely, addition (subtraction), multiplication, division, and square roots are considered for comparison purposes.\nThe basic computations involved in the original and the reformulated laws are summarized in Tables I and II, respectively. The number of computations involved was determined as discussed in the following.\n- 1) Equations (1) and (2) each consist of two addition operations, one along the x coordinate and another along the y coordinate.\n- 2) Each evaluation of a vector magnitude, such as in (4) and (6), consists of one square root operation, two multiplications, and one addition.",
+          "score": 0.7941111326217651,
+          "next_id": "mohanan_2019/VII-A/1",
+          "path": "VII. PERFORMANCE COMPARISON AND DISCUSSION > A. Comparison of Computation Speeds",
+          "section_id": "VII-A",
+          "paper_id": "mohanan_2019",
+          "title": "Toward Real-Time Autonomous Target Area Protection: Theory and Implementation",
+          "prev_id": "mohanan_2019/VI/4",
+          "rank": 0
+        },
+        {
+          "chunk_id": "mohanan_2019/VI/4",
+          "text": "PC (24) PT = k 1 2\nand substituting (24) into (21)\n= 1 + 1 − 2 cos θ. (25) CTPT 2 k 2 2 k 2\nwhere both k 2 and k 3 are functions of (kk 0 , k k 1 , θ) given by (30) and (31), respectively. Although the expression of φPP in (29) appears complex, it is of the form φPP = f (k (kk 0 , k k 1 , θ) , using which values of φPP can be tabulated for different values of k 0, k 1, and θ .\nSummarizing, given the three variables k 0, k 1, and θ , the expressions used for calculating a unique value for φP are\nk 2 = k 01 − k 1 2 (30) k 3 = k 2 2 − 2 k 2 cos θ + 1 (31) ⎛ k 1 2 k 2 2 sin2 θ ⎞ φP = sin −1 (32) ⎜⎝ k 3 k 1 2 ± 2 k 1| k 2 √ cos k 3 θ −1| + 1 ⎟⎠ .",
+          "title": "Toward Real-Time Autonomous Target Area Protection: Theory and Implementation",
+          "next_id": "mohanan_2019/VII-A/0",
+          "path": "VI. REFORMULATING THE COIP GUIDANCE LAW",
+          "prev_id": "mohanan_2019/VI/3",
+          "section_id": "VI",
+          "paper_id": "mohanan_2019",
+          "rank": 0
+        },
+        {
+          "chunk_id": "mohanan_2019/VI/1",
+          "text": "In △ CPI, using the cosine rule\nPI 2 = CI 2 + PC 2 − 2 . CI.PC . cos ψ = R 2 + PC 2 − 2 .R. PC . cos ψ. (15) (15) by R 2 , it is seen that = 1 + − 2 cos ψ. (16) Let PI R 2 PC R 2 PC R\nDividing (15) by R^2 , it is seen that\nUsing (12) and (13)\nPC (17) R = k 1 1\nand therefore, (16) becomes\n= 1 + 1 − 2 cos ψ. (18) PI R 2 k 1 2 k 1\nSubstituting (25) into (20)\nsin 2 θ sin 2 ψ = 1 + k 1 2 2 − k 2 2 cos θ k 2 2 sin2 θ = (26) k 2 2 − 2 k 2 cos θ + 1\nk 3 = k 2 2 − 2 k 2 cos θ + 1 . (27)\nTherefore, (26) becomes\n2 sin2 θ sin 2 ψ = k 2 . (28) k 3\nSubstituting (28) into (19)",
+          "score": 0.7789313197135925,
+          "next_id": "mohanan_2019/VI/2",
+          "title": "Toward Real-Time Autonomous Target Area Protection: Theory and Implementation",
+          "path": "VI. REFORMULATING THE COIP GUIDANCE LAW",
+          "prev_id": "mohanan_2019/VI/0",
+          "section_id": "VI",
+          "paper_id": "mohanan_2019",
+          "rank": 1
+        },
+        {
+          "chunk_id": "mohanan_2019/I/3",
+          "text": "This brief is organized as follows. In Section II problems that are closely related to TGP are discussed. In Section III existing solutions to the TGP are presented. In Section IV, the expressions for the COIP guidance law derived in [1] are presented. In Section V, the problem statement and the contributions of this brief are made clear. A real-time implementable form of the COIP law is derived in Section VI. A comparison of the computation speeds of the original COIP, the reformulated COIP, and its lookup table implementation is presented in Section VII-A. Sections VII-B and VII-C provide details on the suitability of the reformulated law for real time autonomous agents. Section VIII presents experiments that validate the reformulated COIP and the corresponding lookup table implementation. In Section IX, the case where the target T lies in the evader E ’s dominance region is analyzed and an optimal guidance law for the pursuer P is derived. This brief concludes with a discussion of the results in Section X.",
+          "score": 0.7737343311309814,
+          "next_id": "mohanan_2019/II/0",
+          "title": "Toward Real-Time Autonomous Target Area Protection: Theory and Implementation",
+          "paper_id": "mohanan_2019",
+          "section_id": "I",
+          "prev_id": "mohanan_2019/I/2",
+          "path": "I. INTRODUCTION",
+          "rank": 2
+        },
+        {
+          "chunk_id": "mohanan_2019/VII-A/1",
+          "text": "- 3) Expressions which are evaluated once are not reevaluated in subsequent steps. For example, in (3), the value of (e/ p) is calculated, hence the same is not recalculated in (4). In (32), k 1^2hasbeenalreadyevaluated[in(30)] and so also k 2^2and^k2 cos^θ−1[in(31)].\n- 4) Since |^−→ PT|, |^−→ PE|, and θ are measured by sensors on the robot (discussed in the next section), (9) and (10) comprise of only two division operations. There are no computations involved in (11).\n- 5) In (32), the square root is calculated using a lookup table, because the value within the square root lies in the interval [0 , 1].\nAs an example, consider determining the number of computations in^−→ CI, (6). The x coordinate of^−→ CI is\nR ⎛ ⎞ CI x = (33) ⎝ 2 CT 2 x + CT2 y ⎠ CT x",
+          "next_id": "mohanan_2019/VII-A/2",
+          "paper_id": "mohanan_2019",
+          "title": "Toward Real-Time Autonomous Target Area Protection: Theory and Implementation",
+          "path": "VII. PERFORMANCE COMPARISON AND DISCUSSION > A. Comparison of Computation Speeds",
+          "section_id": "VII-A",
+          "prev_id": "mohanan_2019/VII-A/0",
+          "rank": 2
+        },
+        {
+          "chunk_id": "mohanan_2019/VII-A/2",
+          "text": "where CT x and CT y denote the x and y coordinates, respectively, of^−→ CT, while the y coordinate CI y is (33) with CI x , CT x , and CT y replaced by CI y, CT y , and CT x , respectively. Observe that CI x involves one addition (in the denominator), three multiplications (two in the denominator and one in the numerator), one division (for the entire fraction), and one square root, while CI y involves only one multiplication, as the quantity inside the brackets has already been computed. Hence, the total number of computations for^−→ CI is one addition, four multiplications, one division, and one square root. This process has been followed for other equations as well.\nFig. 3. Comparison of the computational times for the three different implementations of COIP guidance law over 100 trials.",
+          "prev_id": "mohanan_2019/VII-A/1",
+          "paper_id": "mohanan_2019",
+          "section_id": "VII-A",
+          "title": "Toward Real-Time Autonomous Target Area Protection: Theory and Implementation",
+          "next_id": "mohanan_2019/VII-A/3",
+          "path": "VII. PERFORMANCE COMPARISON AND DISCUSSION > A. Comparison of Computation Speeds",
+          "rank": 2
+        },
+        {
+          "chunk_id": "mohanan_2019/VII-A/3",
+          "text": "Simulations are run on the Intel “Skylake” Core i7-6700 CPU. This processor takes 3 clock cycles for addition, 5 clock cycles for multiplication, 7–27 clock cycles for division and 27 clock cycles for square root [15]. An average value of 17 clock cycles is assumed for the division process in the comparisons. Thus, the original COIP law takes around 258 clock cycles, while the reformulated takes only 143 clock cycles.\nThe experiments involved 100 trials of recording the computational time for all the three different implementations of the COIP guidance law, in MATLAB. Note from Fig. 3 that the new algorithm and the lookup table is about 1.8 times and 6.7 times faster than the original COIP, respectively.",
+          "title": "Toward Real-Time Autonomous Target Area Protection: Theory and Implementation",
+          "next_id": "mohanan_2019/VII-B/0",
+          "prev_id": "mohanan_2019/VII-A/2",
+          "path": "VII. PERFORMANCE COMPARISON AND DISCUSSION > A. Comparison of Computation Speeds",
+          "paper_id": "mohanan_2019",
+          "section_id": "VII-A",
+          "rank": 2
+        }
+      ],
+      "steps": 6,
+      "parts": {
+        "speed-up": true
+      },
+      "trace": "PLAN\n  1. reformulated COIP guidance law\n  2. original COIP guidance law\n\nSTEP 1   available: find_papers\n  -> find_papers(query='reformulated COIP guidance law')\n     found mohanan_2019, mohanan_2020, shima_2013\n  -> find_papers(query='original COIP guidance law')\n     found mohanan_2019, shima_2013, mohanan_2020\n\nSTEP 2   available: find_papers, list_sections, search_chunks\n  -> list_sections(paper_id='mohanan_2019')\n     15 sections\n\nSTEP 3   available: find_papers, list_sections, search_chunks\n  -> search_chunks(query='reformulated COIP guidance law faster than original', paper_id='mohanan_2019')\n     found mohanan_2019/VII-A/0, mohanan_2019/VI/1, mohanan_2019/I/3\n\nSTEP 4   available: find_papers, list_sections, search_chunks, expand_context\n  -> expand_context(chunk_id='mohanan_2019/VII-A/0')\n     found mohanan_2019/VI/4, mohanan_2019/VII-A/0, mohanan_2019/VII-A/1\n\nSTEP 5   available: find_papers, list_sections, search_chunks, expand_context\n  -> expand_context(chunk_id='mohanan_2019/VII-A/1')\n     found mohanan_2019/VII-A/0, mohanan_2019/VII-A/1, mohanan_2019/VII-A/2\n\nSTEP 6   available: find_papers, list_sections, search_chunks, expand_context\n  -> expand_context(chunk_id='mohanan_2019/VII-A/2')\n     found mohanan_2019/VII-A/1, mohanan_2019/VII-A/2, mohanan_2019/VII-A/3\n\nANSWERING from 7 of 7 passages found"
+    },
+    "plain_wide": {
+      "chunks": [
+        {
+          "chunk_id": "mohanan_2019/VII-A/0",
+          "text": "In order to verify the improved speed of computations for the reformulated COIP law, all three implementations of the law (the original COIP law (1)–(8), the reformulated COIP law [9), (10), and (30)–(32), and the lookup table], are compared here.\nSince most of these algorithms are used in remote or mobile embedded systems, computations involving trigonometric functions are carried out using lookup tables, instead of\nTABLE I\nBASIC COMPUTATIONS IN THE ORIGINAL COIP LAW\nTABLE II\nBASIC COMPUTATIONS IN THE REFORMULATED COIP LAW math libraries. Hence, only basic operations, namely, addition (subtraction), multiplication, division, and square roots are considered for comparison purposes.\nThe basic computations involved in the original and the reformulated laws are summarized in Tables I and II, respectively. The number of computations involved was determined as discussed in the following.\n- 1) Equations (1) and (2) each consist of two addition operations, one along the x coordinate and another along the y coordinate.\n- 2) Each evaluation of a vector magnitude, such as in (4) and (6), consists of one square root operation, two multiplications, and one addition.",
+          "score": 0.726417601108551,
+          "next_id": "mohanan_2019/VII-A/1",
+          "prev_id": "mohanan_2019/VI/4",
+          "path": "VII. PERFORMANCE COMPARISON AND DISCUSSION > A. Comparison of Computation Speeds",
+          "paper_id": "mohanan_2019",
+          "title": "Toward Real-Time Autonomous Target Area Protection: Theory and Implementation",
+          "section_id": "VII-A"
+        },
+        {
+          "chunk_id": "mohanan_2019/VII-A/3",
+          "text": "Simulations are run on the Intel “Skylake” Core i7-6700 CPU. This processor takes 3 clock cycles for addition, 5 clock cycles for multiplication, 7–27 clock cycles for division and 27 clock cycles for square root [15]. An average value of 17 clock cycles is assumed for the division process in the comparisons. Thus, the original COIP law takes around 258 clock cycles, while the reformulated takes only 143 clock cycles.\nThe experiments involved 100 trials of recording the computational time for all the three different implementations of the COIP guidance law, in MATLAB. Note from Fig. 3 that the new algorithm and the lookup table is about 1.8 times and 6.7 times faster than the original COIP, respectively.",
+          "score": 0.7082821130752563,
+          "section_id": "VII-A",
+          "prev_id": "mohanan_2019/VII-A/2",
+          "title": "Toward Real-Time Autonomous Target Area Protection: Theory and Implementation",
+          "path": "VII. PERFORMANCE COMPARISON AND DISCUSSION > A. Comparison of Computation Speeds",
+          "next_id": "mohanan_2019/VII-B/0",
+          "paper_id": "mohanan_2019"
+        },
+        {
+          "chunk_id": "mohanan_2019/VII-A/2",
+          "text": "where CT x and CT y denote the x and y coordinates, respectively, of^−→ CT, while the y coordinate CI y is (33) with CI x , CT x , and CT y replaced by CI y, CT y , and CT x , respectively. Observe that CI x involves one addition (in the denominator), three multiplications (two in the denominator and one in the numerator), one division (for the entire fraction), and one square root, while CI y involves only one multiplication, as the quantity inside the brackets has already been computed. Hence, the total number of computations for^−→ CI is one addition, four multiplications, one division, and one square root. This process has been followed for other equations as well.\nFig. 3. Comparison of the computational times for the three different implementations of COIP guidance law over 100 trials.",
+          "score": 0.6937777400016785,
+          "paper_id": "mohanan_2019",
+          "prev_id": "mohanan_2019/VII-A/1",
+          "path": "VII. PERFORMANCE COMPARISON AND DISCUSSION > A. Comparison of Computation Speeds",
+          "next_id": "mohanan_2019/VII-A/3",
+          "title": "Toward Real-Time Autonomous Target Area Protection: Theory and Implementation",
+          "section_id": "VII-A"
+        },
+        {
+          "chunk_id": "mohanan_2019/VI/1",
+          "text": "In △ CPI, using the cosine rule\nPI 2 = CI 2 + PC 2 − 2 . CI.PC . cos ψ = R 2 + PC 2 − 2 .R. PC . cos ψ. (15) (15) by R 2 , it is seen that = 1 + − 2 cos ψ. (16) Let PI R 2 PC R 2 PC R\nDividing (15) by R^2 , it is seen that\nUsing (12) and (13)\nPC (17) R = k 1 1\nand therefore, (16) becomes\n= 1 + 1 − 2 cos ψ. (18) PI R 2 k 1 2 k 1\nSubstituting (25) into (20)\nsin 2 θ sin 2 ψ = 1 + k 1 2 2 − k 2 2 cos θ k 2 2 sin2 θ = (26) k 2 2 − 2 k 2 cos θ + 1\nk 3 = k 2 2 − 2 k 2 cos θ + 1 . (27)\nTherefore, (26) becomes\n2 sin2 θ sin 2 ψ = k 2 . (28) k 3\nSubstituting (28) into (19)",
+          "score": 0.686598539352417,
+          "section_id": "VI",
+          "path": "VI. REFORMULATING THE COIP GUIDANCE LAW",
+          "paper_id": "mohanan_2019",
+          "title": "Toward Real-Time Autonomous Target Area Protection: Theory and Implementation",
+          "next_id": "mohanan_2019/VI/2",
+          "prev_id": "mohanan_2019/VI/0"
+        },
+        {
+          "chunk_id": "mohanan_2019/I/3",
+          "text": "This brief is organized as follows. In Section II problems that are closely related to TGP are discussed. In Section III existing solutions to the TGP are presented. In Section IV, the expressions for the COIP guidance law derived in [1] are presented. In Section V, the problem statement and the contributions of this brief are made clear. A real-time implementable form of the COIP law is derived in Section VI. A comparison of the computation speeds of the original COIP, the reformulated COIP, and its lookup table implementation is presented in Section VII-A. Sections VII-B and VII-C provide details on the suitability of the reformulated law for real time autonomous agents. Section VIII presents experiments that validate the reformulated COIP and the corresponding lookup table implementation. In Section IX, the case where the target T lies in the evader E ’s dominance region is analyzed and an optimal guidance law for the pursuer P is derived. This brief concludes with a discussion of the results in Section X.",
+          "score": 0.6832081079483032,
+          "next_id": "mohanan_2019/II/0",
+          "section_id": "I",
+          "title": "Toward Real-Time Autonomous Target Area Protection: Theory and Implementation",
+          "path": "I. INTRODUCTION",
+          "paper_id": "mohanan_2019",
+          "prev_id": "mohanan_2019/I/2"
+        },
+        {
+          "chunk_id": "mohanan_2019/I/1",
+          "text": "before the other agent. If the target is present in the dominance region of the pursuer, the game is won by the pursuer by using the optimal strategy. The aim is to derive an optimal strategy (guidance law) for the pursuer to intercept the evader in real time.\nAn optimal strategy for the pursuer was presented in [1]. It was referred to as the command to optimal interception point (COIP) guidance law. Though this strategy ensures victory for the pursuer P when the target is in P ’s dominance region, it cannot be easily implemented in real time. Besides that, the original COIP guidance law requires the instantaneous locations of the pursuer and the evader, which may not be obtainable always. For example, when using sensors such as GPS or satellite imaging systems, signals may either be jammed or not made available to the pursuer. Therefore, the COIP law, in its present form, is incapable of being applied in scenarios (for example, on battlefields) where complete autonomy is desired. Here, complete autonomy refers to the pursuer having access to an uninterrupted supply of relevant data, thereby enabling independent decision making throughout the game.",
+          "score": 0.6733608841896057,
+          "path": "I. INTRODUCTION",
+          "paper_id": "mohanan_2019",
+          "prev_id": "mohanan_2019/I/0",
+          "title": "Toward Real-Time Autonomous Target Area Protection: Theory and Implementation",
+          "section_id": "I",
+          "next_id": "mohanan_2019/I/2"
+        },
+        {
+          "chunk_id": "mohanan_2019/VI/4",
+          "text": "PC (24) PT = k 1 2\nand substituting (24) into (21)\n= 1 + 1 − 2 cos θ. (25) CTPT 2 k 2 2 k 2\nwhere both k 2 and k 3 are functions of (kk 0 , k k 1 , θ) given by (30) and (31), respectively. Although the expression of φPP in (29) appears complex, it is of the form φPP = f (k (kk 0 , k k 1 , θ) , using which values of φPP can be tabulated for different values of k 0, k 1, and θ .\nSummarizing, given the three variables k 0, k 1, and θ , the expressions used for calculating a unique value for φP are\nk 2 = k 01 − k 1 2 (30) k 3 = k 2 2 − 2 k 2 cos θ + 1 (31) ⎛ k 1 2 k 2 2 sin2 θ ⎞ φP = sin −1 (32) ⎜⎝ k 3 k 1 2 ± 2 k 1| k 2 √ cos k 3 θ −1| + 1 ⎟⎠ .",
+          "score": 0.6661659479141235,
+          "title": "Toward Real-Time Autonomous Target Area Protection: Theory and Implementation",
+          "paper_id": "mohanan_2019",
+          "prev_id": "mohanan_2019/VI/3",
+          "path": "VI. REFORMULATING THE COIP GUIDANCE LAW",
+          "next_id": "mohanan_2019/VII-A/0",
+          "section_id": "VI"
+        },
+        {
+          "chunk_id": "mohanan_2019/IV/1",
+          "text": "−→PE = −→ OE − −→ OP (1) −→PT = −→ OT − −→ OP (2) −→ 1 −→ PC = PE (3) 1 − e 2 p 2 R = e PC| (4) p |−→ −→CT = PT −→ − −→ PC (5) −→ −→ CT CI = R (6) | −→ CT| −→PI = −→ PC + −→ CI (7) φP = tan −1 | −→ PI × −→ PC| , −→ PI . −→ PC (8)\nwhere φ p is the required heading angle.\nThe speed of calculating the COIP guidance law can be greatly improved by computing (1)–(8) by a single lookup table and eliminating the operations of the cross product and the dot product. Constructing a lookup table for the COIP guidance law in its current form would be difficult, because the distances |^−→ PE| and |^−→ PT| can take on arbitrarily large values. Also, the coordinates of the agents, (1) and (2), are needed to compute the optimal heading angle, requiring a sensor like GPS.",
+          "score": 0.6638919115066528,
+          "path": "IV. COMMAND TO OPTIMAL INTERCEPTION POINT (COIP) GUIDANCE LAW FOR A 2-D SCENARIO",
+          "prev_id": "mohanan_2019/IV/0",
+          "section_id": "IV",
+          "next_id": "mohanan_2019/V-A/0",
+          "paper_id": "mohanan_2019",
+          "title": "Toward Real-Time Autonomous Target Area Protection: Theory and Implementation"
+        },
+        {
+          "chunk_id": "mohanan_2019/VII-B/0",
+          "text": "The reformulated COIP law is a function of the variables k 0, k 1, and θ . Variable k 0 can be measured by ranging sensors mounted on the pursuer robot. k 0 can be calculated as the inverse of the times of flights t PE f and t PT f of its ranging signal between the evader and the target, i.e.,\nk 0 = t PE f = PT (34) t PT f PE .\nSince both the pursuer and the evader will always move with their maximum velocities to play optimally, k 1 becomes a known constant. Even in cases where the evader is not moving at his maximum speed (which is playing suboptimally), the relative velocity between the two moving agents can be measured with the same ranging sensors [16], using which k 1 can be calculated. k 1 is assumed to be a known constant for the rest of this paper.\nThe variable θ can also be measured using the same ranging sensors mounted on the robot. If one sensor is locked to the evader and the other to the target, θ is given by the angle between the orientation of both the sensors (Fig. 4).",
+          "score": 0.6638396382331848,
+          "next_id": "mohanan_2019/VII-B/1",
+          "title": "Toward Real-Time Autonomous Target Area Protection: Theory and Implementation",
+          "path": "VII. PERFORMANCE COMPARISON AND DISCUSSION > B. Real-Time Processing and Autonomy",
+          "prev_id": "mohanan_2019/VII-A/3",
+          "section_id": "VII-B",
+          "paper_id": "mohanan_2019"
+        },
+        {
+          "chunk_id": "mohanan_2019/V-A/0",
+          "text": "This paper addresses three problems that form part of the real-time autonomous solution for the TGP.\n- 1) Find the optimal guidance law (COIP) for the pursuer in the TGP, in real time.\n- 2) Reformulate the COIP for implementation on completely autonomous systems.\n- 3) Find out the optimal strategy for the pursuer when the target is located in the evader’s dominance region.\nFor all the cases, it is assumed that both the pursuer and evader have all information pertaining to the environment and each other, at all instants.",
+          "score": 0.6604709029197693,
+          "next_id": "mohanan_2019/V-B/0",
+          "title": "Toward Real-Time Autonomous Target Area Protection: Theory and Implementation",
+          "path": "V. PROBLEM STATEMENT AND CONTRIBUTIONS > A. Problem Statement",
+          "prev_id": "mohanan_2019/IV/1",
+          "section_id": "V-A",
+          "paper_id": "mohanan_2019"
+        }
+      ],
+      "parts": {
+        "speed-up": true
+      }
+    },
+    "chain": {
+      "answer": "The reformulated COIP guidance law is approximately 1.8 times faster than the original version, based on simulation trials over 100 runs. In general, this speedup matters because modern embedded systems often lack powerful processors, requiring efficient algorithms for real-time decision making in pursuit-evasion scenarios. The paper explains that the original law relies heavily on trigonometric functions which are computationally expensive, whereas the reformulated version replaces these with basic operations like addition and multiplication. Specifically, simulations on an Intel Skylake CPU showed the original law took around 258 clock cycles while the new one required only 143 cycles. This reduction in computational load allows for faster execution times, making the guidance law more suitable for deployment in remote or mobile systems where processing power is limited [mohanan_2019, Section VII-A].",
+      "chunks": [
+        {
+          "chunk_id": "mohanan_2019/VII-A/0",
+          "text": "In order to verify the improved speed of computations for the reformulated COIP law, all three implementations of the law (the original COIP law (1)–(8), the reformulated COIP law [9), (10), and (30)–(32), and the lookup table], are compared here.\nSince most of these algorithms are used in remote or mobile embedded systems, computations involving trigonometric functions are carried out using lookup tables, instead of\nTABLE I\nBASIC COMPUTATIONS IN THE ORIGINAL COIP LAW\nTABLE II\nBASIC COMPUTATIONS IN THE REFORMULATED COIP LAW math libraries. Hence, only basic operations, namely, addition (subtraction), multiplication, division, and square roots are considered for comparison purposes.\nThe basic computations involved in the original and the reformulated laws are summarized in Tables I and II, respectively. The number of computations involved was determined as discussed in the following.\n- 1) Equations (1) and (2) each consist of two addition operations, one along the x coordinate and another along the y coordinate.\n- 2) Each evaluation of a vector magnitude, such as in (4) and (6), consists of one square root operation, two multiplications, and one addition.",
+          "score": 0.726417601108551,
+          "paper_id": "mohanan_2019",
+          "path": "VII. PERFORMANCE COMPARISON AND DISCUSSION > A. Comparison of Computation Speeds",
+          "prev_id": "mohanan_2019/VI/4",
+          "section_id": "VII-A",
+          "next_id": "mohanan_2019/VII-A/1",
+          "title": "Toward Real-Time Autonomous Target Area Protection: Theory and Implementation",
+          "rank": 0
+        },
+        {
+          "chunk_id": "mohanan_2019/VII-A/3",
+          "text": "Simulations are run on the Intel “Skylake” Core i7-6700 CPU. This processor takes 3 clock cycles for addition, 5 clock cycles for multiplication, 7–27 clock cycles for division and 27 clock cycles for square root [15]. An average value of 17 clock cycles is assumed for the division process in the comparisons. Thus, the original COIP law takes around 258 clock cycles, while the reformulated takes only 143 clock cycles.\nThe experiments involved 100 trials of recording the computational time for all the three different implementations of the COIP guidance law, in MATLAB. Note from Fig. 3 that the new algorithm and the lookup table is about 1.8 times and 6.7 times faster than the original COIP, respectively.",
+          "score": 0.7082821130752563,
+          "title": "Toward Real-Time Autonomous Target Area Protection: Theory and Implementation",
+          "section_id": "VII-A",
+          "paper_id": "mohanan_2019",
+          "next_id": "mohanan_2019/VII-B/0",
+          "path": "VII. PERFORMANCE COMPARISON AND DISCUSSION > A. Comparison of Computation Speeds",
+          "prev_id": "mohanan_2019/VII-A/2",
+          "rank": 1
+        },
+        {
+          "chunk_id": "mohanan_2019/VII-A/2",
+          "text": "where CT x and CT y denote the x and y coordinates, respectively, of^−→ CT, while the y coordinate CI y is (33) with CI x , CT x , and CT y replaced by CI y, CT y , and CT x , respectively. Observe that CI x involves one addition (in the denominator), three multiplications (two in the denominator and one in the numerator), one division (for the entire fraction), and one square root, while CI y involves only one multiplication, as the quantity inside the brackets has already been computed. Hence, the total number of computations for^−→ CI is one addition, four multiplications, one division, and one square root. This process has been followed for other equations as well.\nFig. 3. Comparison of the computational times for the three different implementations of COIP guidance law over 100 trials.",
+          "score": 0.6937777400016785,
+          "title": "Toward Real-Time Autonomous Target Area Protection: Theory and Implementation",
+          "next_id": "mohanan_2019/VII-A/3",
+          "paper_id": "mohanan_2019",
+          "section_id": "VII-A",
+          "prev_id": "mohanan_2019/VII-A/1",
+          "path": "VII. PERFORMANCE COMPARISON AND DISCUSSION > A. Comparison of Computation Speeds",
+          "rank": 2
+        },
+        {
+          "chunk_id": "mohanan_2019/VI/1",
+          "text": "In △ CPI, using the cosine rule\nPI 2 = CI 2 + PC 2 − 2 . CI.PC . cos ψ = R 2 + PC 2 − 2 .R. PC . cos ψ. (15) (15) by R 2 , it is seen that = 1 + − 2 cos ψ. (16) Let PI R 2 PC R 2 PC R\nDividing (15) by R^2 , it is seen that\nUsing (12) and (13)\nPC (17) R = k 1 1\nand therefore, (16) becomes\n= 1 + 1 − 2 cos ψ. (18) PI R 2 k 1 2 k 1\nSubstituting (25) into (20)\nsin 2 θ sin 2 ψ = 1 + k 1 2 2 − k 2 2 cos θ k 2 2 sin2 θ = (26) k 2 2 − 2 k 2 cos θ + 1\nk 3 = k 2 2 − 2 k 2 cos θ + 1 . (27)\nTherefore, (26) becomes\n2 sin2 θ sin 2 ψ = k 2 . (28) k 3\nSubstituting (28) into (19)",
+          "score": 0.686598539352417,
+          "section_id": "VI",
+          "paper_id": "mohanan_2019",
+          "title": "Toward Real-Time Autonomous Target Area Protection: Theory and Implementation",
+          "path": "VI. REFORMULATING THE COIP GUIDANCE LAW",
+          "prev_id": "mohanan_2019/VI/0",
+          "next_id": "mohanan_2019/VI/2",
+          "rank": 3
+        },
+        {
+          "chunk_id": "mohanan_2019/I/3",
+          "text": "This brief is organized as follows. In Section II problems that are closely related to TGP are discussed. In Section III existing solutions to the TGP are presented. In Section IV, the expressions for the COIP guidance law derived in [1] are presented. In Section V, the problem statement and the contributions of this brief are made clear. A real-time implementable form of the COIP law is derived in Section VI. A comparison of the computation speeds of the original COIP, the reformulated COIP, and its lookup table implementation is presented in Section VII-A. Sections VII-B and VII-C provide details on the suitability of the reformulated law for real time autonomous agents. Section VIII presents experiments that validate the reformulated COIP and the corresponding lookup table implementation. In Section IX, the case where the target T lies in the evader E ’s dominance region is analyzed and an optimal guidance law for the pursuer P is derived. This brief concludes with a discussion of the results in Section X.",
+          "score": 0.6832081079483032,
+          "title": "Toward Real-Time Autonomous Target Area Protection: Theory and Implementation",
+          "next_id": "mohanan_2019/II/0",
+          "prev_id": "mohanan_2019/I/2",
+          "section_id": "I",
+          "path": "I. INTRODUCTION",
+          "paper_id": "mohanan_2019",
+          "rank": 4
+        }
+      ],
+      "problems": [],
+      "trace": "PLAN\n  1. reformulated COIP guidance law\n  2. original COIP guidance law\n\nFIND PAPERS\n  reformulated COIP guidance law: mohanan_2019, mohanan_2020, shima_2013\n  original COIP guidance law: mohanan_2019, shima_2013, mohanan_2020\n\nSEARCH\n  mohanan_2019: mohanan_2019/VII-A/0, mohanan_2019/VII-A/3, mohanan_2019/VII-A/2, mohanan_2019/VI/1, mohanan_2019/I/3\n\nANSWER from 5 of 5 passages found\n\nCHECK passed",
+      "parts": {
+        "speed-up": true
+      }
+    }
+  },
+  "What original contributions are listed in the paper on real-time autonomous target area protection?": {
+    "question": "What original contributions are listed in the paper on real-time autonomous target area protection?",
+    "correct": [
+      "mohanan_2019/V-B/0"
+    ],
+    "plain": {
+      "answer": "The paper lists four original contributions focused on creating a real-time, autonomous solution for Target Area Protection. First, it developed a new algorithm to compute an optimal guidance law suitable for real-time use on fully autonomous systems. Second, it created a lookup table strategy for this law that minimizes memory usage while enabling faster implementation. Third, it provided experimental verification of these methods using mobile robots in a test bed. Finally, it proved two mathematical lemmas and theorems defining the optimal pursuer strategy when the target is within the evader's dominance region. These contributions collectively enable the practical deployment of an autonomous interception solution by solving specific computational and implementation challenges. In general, this work bridges the gap between theoretical game theory and practical robotics by ensuring that complex optimal strategies can be executed quickly on physical machines without excessive memory overhead.",
+      "chunks": [
+        {
+          "chunk_id": "mohanan_2019/V-B/0",
+          "text": "The original contributions of this paper are as follows.\n- 1) A new algorithm for computing the optimal COIP law which is amenable for implementation in real time and on completely autonomous systems.\n- 2) A lookup table strategy for the optimal COIP law, with minimal memory requirements, enabling a faster realtime implementation.\n- 3) Experimental verification of the optimal COIP law on a test bed consisting of mobile robots.\n- 4) Lemma 1 and Theorem 1 which give the optimal strategy of the pursuer when the target lies in the evader’s dominance region.\nEach of the contributions of this brief solves a specific part of the problem statement of interest, and thus are enablers for a real-time autonomous implementation of the solution to the TGP.",
+          "score": 0.7868019938468933,
+          "prev_id": "mohanan_2019/V-A/0",
+          "section_id": "V-B",
+          "title": "Toward Real-Time Autonomous Target Area Protection: Theory and Implementation",
+          "next_id": "mohanan_2019/VI/0",
+          "path": "V. PROBLEM STATEMENT AND CONTRIBUTIONS > B. Original Contributions",
+          "paper_id": "mohanan_2019"
+        },
+        {
+          "chunk_id": "mohanan_2019/V-A/0",
+          "text": "This paper addresses three problems that form part of the real-time autonomous solution for the TGP.\n- 1) Find the optimal guidance law (COIP) for the pursuer in the TGP, in real time.\n- 2) Reformulate the COIP for implementation on completely autonomous systems.\n- 3) Find out the optimal strategy for the pursuer when the target is located in the evader’s dominance region.\nFor all the cases, it is assumed that both the pursuer and evader have all information pertaining to the environment and each other, at all instants.",
+          "score": 0.7840815782546997,
+          "section_id": "V-A",
+          "prev_id": "mohanan_2019/IV/1",
+          "title": "Toward Real-Time Autonomous Target Area Protection: Theory and Implementation",
+          "paper_id": "mohanan_2019",
+          "path": "V. PROBLEM STATEMENT AND CONTRIBUTIONS > A. Problem Statement",
+          "next_id": "mohanan_2019/V-B/0"
+        },
+        {
+          "chunk_id": "mohanan_2019/I/3",
+          "text": "This brief is organized as follows. In Section II problems that are closely related to TGP are discussed. In Section III existing solutions to the TGP are presented. In Section IV, the expressions for the COIP guidance law derived in [1] are presented. In Section V, the problem statement and the contributions of this brief are made clear. A real-time implementable form of the COIP law is derived in Section VI. A comparison of the computation speeds of the original COIP, the reformulated COIP, and its lookup table implementation is presented in Section VII-A. Sections VII-B and VII-C provide details on the suitability of the reformulated law for real time autonomous agents. Section VIII presents experiments that validate the reformulated COIP and the corresponding lookup table implementation. In Section IX, the case where the target T lies in the evader E ’s dominance region is analyzed and an optimal guidance law for the pursuer P is derived. This brief concludes with a discussion of the results in Section X.",
+          "score": 0.7826316356658936,
+          "path": "I. INTRODUCTION",
+          "section_id": "I",
+          "next_id": "mohanan_2019/II/0",
+          "prev_id": "mohanan_2019/I/2",
+          "paper_id": "mohanan_2019",
+          "title": "Toward Real-Time Autonomous Target Area Protection: Theory and Implementation"
+        },
+        {
+          "chunk_id": "mohanan_2019/VIII/1",
+          "text": "The close match between both the sets of trajectories in Fig. 5 verifies that the proposed new algorithm successfully controls the pursuer agent autonomously to intercept the evader before the target is captured. A video demonstrating the above experiment can be seen at [17].",
+          "score": 0.7757785320281982,
+          "title": "Toward Real-Time Autonomous Target Area Protection: Theory and Implementation",
+          "path": "VIII. EXPERIMENTAL VALIDATION",
+          "section_id": "VIII",
+          "paper_id": "mohanan_2019",
+          "next_id": "mohanan_2019/IX/0",
+          "prev_id": "mohanan_2019/VIII/0"
+        },
+        {
+          "chunk_id": "mohanan_2019/VI/1",
+          "text": "In △ CPI, using the cosine rule\nPI 2 = CI 2 + PC 2 − 2 . CI.PC . cos ψ = R 2 + PC 2 − 2 .R. PC . cos ψ. (15) (15) by R 2 , it is seen that = 1 + − 2 cos ψ. (16) Let PI R 2 PC R 2 PC R\nDividing (15) by R^2 , it is seen that\nUsing (12) and (13)\nPC (17) R = k 1 1\nand therefore, (16) becomes\n= 1 + 1 − 2 cos ψ. (18) PI R 2 k 1 2 k 1\nSubstituting (25) into (20)\nsin 2 θ sin 2 ψ = 1 + k 1 2 2 − k 2 2 cos θ k 2 2 sin2 θ = (26) k 2 2 − 2 k 2 cos θ + 1\nk 3 = k 2 2 − 2 k 2 cos θ + 1 . (27)\nTherefore, (26) becomes\n2 sin2 θ sin 2 ψ = k 2 . (28) k 3\nSubstituting (28) into (19)",
+          "score": 0.7733162045478821,
+          "title": "Toward Real-Time Autonomous Target Area Protection: Theory and Implementation",
+          "next_id": "mohanan_2019/VI/2",
+          "paper_id": "mohanan_2019",
+          "prev_id": "mohanan_2019/VI/0",
+          "path": "VI. REFORMULATING THE COIP GUIDANCE LAW",
+          "section_id": "VI"
+        }
+      ],
+      "parts": {
+        "contributions": true
+      }
+    },
+    "agent": {
+      "answer": "The paper lists four main original contributions focused on creating a real-time algorithm for optimal control of interception probability (COIP) to protect target areas autonomously. First, it introduces a new algorithm specifically designed for real-time implementation on fully autonomous systems. Second, it proposes a lookup table strategy that minimizes memory usage while enabling even faster execution. Third, the authors provide experimental verification by testing their solution on mobile robots in a physical test bed. Finally, they derive two mathematical proofs (Lemma 1 and Theorem 1) that define the optimal pursuit strategy when the target is located within the evader's dominance region. These contributions collectively enable the practical deployment of an autonomous solution for the Target Game Problem by addressing computational speed, memory constraints, empirical validation, and theoretical optimality. In general, this work matters because it bridges the gap between abstract game theory and physical robotics, ensuring that complex pursuit-evasion strategies can actually run on real hardware without lag or excessive resource usage.",
+      "chunks": [
+        {
+          "chunk_id": "mohanan_2019/V-B/0",
+          "text": "The original contributions of this paper are as follows.\n- 1) A new algorithm for computing the optimal COIP law which is amenable for implementation in real time and on completely autonomous systems.\n- 2) A lookup table strategy for the optimal COIP law, with minimal memory requirements, enabling a faster realtime implementation.\n- 3) Experimental verification of the optimal COIP law on a test bed consisting of mobile robots.\n- 4) Lemma 1 and Theorem 1 which give the optimal strategy of the pursuer when the target lies in the evader’s dominance region.\nEach of the contributions of this brief solves a specific part of the problem statement of interest, and thus are enablers for a real-time autonomous implementation of the solution to the TGP.",
+          "score": 0.4687347412109375,
+          "path": "V. PROBLEM STATEMENT AND CONTRIBUTIONS > B. Original Contributions",
+          "paper_id": "mohanan_2019",
+          "section_id": "V-B",
+          "title": "Toward Real-Time Autonomous Target Area Protection: Theory and Implementation",
+          "prev_id": "mohanan_2019/V-A/0",
+          "next_id": "mohanan_2019/VI/0",
+          "rank": 0
+        }
+      ],
+      "steps": 3,
+      "parts": {
+        "contributions": true
+      },
+      "trace": "PLAN\n  1. real-time autonomous target area protection\n\nSTEP 1   available: find_papers\n  -> find_papers(query='real-time autonomous target area protection')\n     found mohanan_2019, lee_2024, mohanan_2020\n\nSTEP 2   available: find_papers, list_sections, search_chunks\n  -> list_sections(paper_id='mohanan_2019')\n     15 sections\n\nSTEP 3   available: find_papers, list_sections, search_chunks\n  -> search_chunks(query='original contributions', paper_id='mohanan_2019', section_id='V-B')\n     found mohanan_2019/V-B/0\n\nANSWERING from 1 of 1 passages found"
+    },
+    "plain_wide": {
+      "chunks": [
+        {
+          "chunk_id": "mohanan_2019/V-B/0",
+          "text": "The original contributions of this paper are as follows.\n- 1) A new algorithm for computing the optimal COIP law which is amenable for implementation in real time and on completely autonomous systems.\n- 2) A lookup table strategy for the optimal COIP law, with minimal memory requirements, enabling a faster realtime implementation.\n- 3) Experimental verification of the optimal COIP law on a test bed consisting of mobile robots.\n- 4) Lemma 1 and Theorem 1 which give the optimal strategy of the pursuer when the target lies in the evader’s dominance region.\nEach of the contributions of this brief solves a specific part of the problem statement of interest, and thus are enablers for a real-time autonomous implementation of the solution to the TGP.",
+          "score": 0.7868019938468933,
+          "title": "Toward Real-Time Autonomous Target Area Protection: Theory and Implementation",
+          "section_id": "V-B",
+          "path": "V. PROBLEM STATEMENT AND CONTRIBUTIONS > B. Original Contributions",
+          "next_id": "mohanan_2019/VI/0",
+          "paper_id": "mohanan_2019",
+          "prev_id": "mohanan_2019/V-A/0"
+        },
+        {
+          "chunk_id": "mohanan_2019/V-A/0",
+          "text": "This paper addresses three problems that form part of the real-time autonomous solution for the TGP.\n- 1) Find the optimal guidance law (COIP) for the pursuer in the TGP, in real time.\n- 2) Reformulate the COIP for implementation on completely autonomous systems.\n- 3) Find out the optimal strategy for the pursuer when the target is located in the evader’s dominance region.\nFor all the cases, it is assumed that both the pursuer and evader have all information pertaining to the environment and each other, at all instants.",
+          "score": 0.7840815782546997,
+          "next_id": "mohanan_2019/V-B/0",
+          "path": "V. PROBLEM STATEMENT AND CONTRIBUTIONS > A. Problem Statement",
+          "section_id": "V-A",
+          "paper_id": "mohanan_2019",
+          "title": "Toward Real-Time Autonomous Target Area Protection: Theory and Implementation",
+          "prev_id": "mohanan_2019/IV/1"
+        },
+        {
+          "chunk_id": "mohanan_2019/I/3",
+          "text": "This brief is organized as follows. In Section II problems that are closely related to TGP are discussed. In Section III existing solutions to the TGP are presented. In Section IV, the expressions for the COIP guidance law derived in [1] are presented. In Section V, the problem statement and the contributions of this brief are made clear. A real-time implementable form of the COIP law is derived in Section VI. A comparison of the computation speeds of the original COIP, the reformulated COIP, and its lookup table implementation is presented in Section VII-A. Sections VII-B and VII-C provide details on the suitability of the reformulated law for real time autonomous agents. Section VIII presents experiments that validate the reformulated COIP and the corresponding lookup table implementation. In Section IX, the case where the target T lies in the evader E ’s dominance region is analyzed and an optimal guidance law for the pursuer P is derived. This brief concludes with a discussion of the results in Section X.",
+          "score": 0.7826316356658936,
+          "section_id": "I",
+          "title": "Toward Real-Time Autonomous Target Area Protection: Theory and Implementation",
+          "prev_id": "mohanan_2019/I/2",
+          "next_id": "mohanan_2019/II/0",
+          "paper_id": "mohanan_2019",
+          "path": "I. INTRODUCTION"
+        },
+        {
+          "chunk_id": "mohanan_2019/VIII/1",
+          "text": "The close match between both the sets of trajectories in Fig. 5 verifies that the proposed new algorithm successfully controls the pursuer agent autonomously to intercept the evader before the target is captured. A video demonstrating the above experiment can be seen at [17].",
+          "score": 0.7757785320281982,
+          "prev_id": "mohanan_2019/VIII/0",
+          "section_id": "VIII",
+          "title": "Toward Real-Time Autonomous Target Area Protection: Theory and Implementation",
+          "path": "VIII. EXPERIMENTAL VALIDATION",
+          "next_id": "mohanan_2019/IX/0",
+          "paper_id": "mohanan_2019"
+        },
+        {
+          "chunk_id": "mohanan_2019/VI/1",
+          "text": "In △ CPI, using the cosine rule\nPI 2 = CI 2 + PC 2 − 2 . CI.PC . cos ψ = R 2 + PC 2 − 2 .R. PC . cos ψ. (15) (15) by R 2 , it is seen that = 1 + − 2 cos ψ. (16) Let PI R 2 PC R 2 PC R\nDividing (15) by R^2 , it is seen that\nUsing (12) and (13)\nPC (17) R = k 1 1\nand therefore, (16) becomes\n= 1 + 1 − 2 cos ψ. (18) PI R 2 k 1 2 k 1\nSubstituting (25) into (20)\nsin 2 θ sin 2 ψ = 1 + k 1 2 2 − k 2 2 cos θ k 2 2 sin2 θ = (26) k 2 2 − 2 k 2 cos θ + 1\nk 3 = k 2 2 − 2 k 2 cos θ + 1 . (27)\nTherefore, (26) becomes\n2 sin2 θ sin 2 ψ = k 2 . (28) k 3\nSubstituting (28) into (19)",
+          "score": 0.7733162045478821,
+          "section_id": "VI",
+          "path": "VI. REFORMULATING THE COIP GUIDANCE LAW",
+          "next_id": "mohanan_2019/VI/2",
+          "paper_id": "mohanan_2019",
+          "prev_id": "mohanan_2019/VI/0",
+          "title": "Toward Real-Time Autonomous Target Area Protection: Theory and Implementation"
+        },
+        {
+          "chunk_id": "mohanan_2019/VI/2",
+          "text": "R k 1 2 k 1 k 1 2 k 2 2 sin2 θ = sin 2 φP (18) into (14) k 2 2 sin2 θ sin 2 ψ k 3 k 1 2 ± 2 k 1 1 − k 2 2−2 k 2 cos θ +1 + 1 sin 2 φPP = 1 + + k 1 1 2 − k 2 1 cos ψ = k 1 2 k 2 2 sin2 θ = k 1 2 sin22 ψ k 3 k 1 2 ± 2 k 1| k 2 √ cos k 3 θ −1| + 1 k 1 2 − 2 k 1 cos cos ψ + 1 1 k 1 2 k 2 2 sin2 θ k 1 2 sin22 ψ ⇒ sin φP = = k 1 2 ± 2 2 k 1 1 −1 − − sin 2 ψ + 1 1 . (19) k 3 k 1 2 ± 2 k 1| k 2 √ cos k 3 θ −1| + 1 using the sine rule ⎛ k 1 2 k 2 2 sin2 θ ⎞ ⇒ φP = sin −1 CT = PT ⎜⎝ k 3 k 1 2 ± 2 k 1| k 2 √ cos k 3 θ −1| + 1 ⎟⎠ sin θ sin ψ (29) ⇒ sin 2 ψ = sin 2 θ where both k 2 and k 3 are functions of (kk 0 , k k 1 , θ) given by (30) CTPT 2 and (31), respectively.",
+          "score": 0.7719674110412598,
+          "next_id": "mohanan_2019/VI/3",
+          "section_id": "VI",
+          "paper_id": "mohanan_2019",
+          "prev_id": "mohanan_2019/VI/1",
+          "title": "Toward Real-Time Autonomous Target Area Protection: Theory and Implementation",
+          "path": "VI. REFORMULATING THE COIP GUIDANCE LAW"
+        },
+        {
+          "chunk_id": "mohanan_2019/II/2",
+          "text": "Vehicles that are completely autonomous use a host of onboard sensors for mapping and navigation. However, systems that are reliant only on GPS to estimate positions, suffer from the disadvantages of low resolution, susceptibility to jamming and spoofing, poor signal reception in certain geographies, and unsuitability for underwater measurements [10]. Recent studies on improving mapping algorithms by autonomous vehicles include [11], [12], and [13]. But, the algorithms presented in these studies are computationally expensive and focus on the dynamics of urban traffic, which can be very different from a target protection scenario in a battlefield.\nFurthermore, it is not always possible for the pursuer to access the position of the evader using GPS. Techniques such as satellite imaging may prove to be computationally expensive to be processed onboard a mobile robot. This necessitates the usage of distance measuring ranging sensors such as ultrasonic sensors, radars or lidars, to estimate the evader position. The original COIP law needs to be reworked to use data provided by these sensors.\nThe work in this brief attempts to fill the above mentioned gaps in the literature.",
+          "score": 0.7711061239242554,
+          "prev_id": "mohanan_2019/II/1",
+          "next_id": "mohanan_2019/III/0",
+          "section_id": "II",
+          "title": "Toward Real-Time Autonomous Target Area Protection: Theory and Implementation",
+          "path": "II. MOTIVATION AND RELATED WORK",
+          "paper_id": "mohanan_2019"
+        },
+        {
+          "chunk_id": "mohanan_2019/Abstract/0",
+          "text": "This brief considers the target guarding problem (TGP) with a single pursuer P , a single evader E , and a stationary target T .\nThe goal of P is to prevent E from capturing T , by intercepting E as far away from T as possible.\nAn optimal solution to this problem, referred to as a command to optimal interception point (COIP), was proposed recently.\nThis guidance law requires the positions of the agents involved.\nTypically, aerial sensors, such as GPS, used for obtaining these data may not always perform robustly on the field, thereby reducing the autonomy of the vehicles.\nThe computational complexity of the expressions in the COIP law also makes it difficult for a real-time implementation.\nHere, the TGP is revisited and the optimal solution is reformulated to expressions that are suitable for autonomous systems with ranging sensors mounted on them.\nThese expressions also allow for seamless real-time implementation in robotic hardware.\nThe reformulation enables the optimal solution to be coded as a lookup table requiring minimal memory to further increase the speed of computations.\nAn experimental setup with mobile robots is then used to validate the claims.",
+          "score": 0.7707449197769165,
+          "section_id": "Abstract",
+          "path": "Abstract",
+          "paper_id": "mohanan_2019",
+          "title": "Toward Real-Time Autonomous Target Area Protection: Theory and Implementation",
+          "prev_id": "",
+          "next_id": "mohanan_2019/Abstract/1"
+        },
+        {
+          "chunk_id": "mohanan_2019/VII-A/1",
+          "text": "- 3) Expressions which are evaluated once are not reevaluated in subsequent steps. For example, in (3), the value of (e/ p) is calculated, hence the same is not recalculated in (4). In (32), k 1^2hasbeenalreadyevaluated[in(30)] and so also k 2^2and^k2 cos^θ−1[in(31)].\n- 4) Since |^−→ PT|, |^−→ PE|, and θ are measured by sensors on the robot (discussed in the next section), (9) and (10) comprise of only two division operations. There are no computations involved in (11).\n- 5) In (32), the square root is calculated using a lookup table, because the value within the square root lies in the interval [0 , 1].\nAs an example, consider determining the number of computations in^−→ CI, (6). The x coordinate of^−→ CI is\nR ⎛ ⎞ CI x = (33) ⎝ 2 CT 2 x + CT2 y ⎠ CT x",
+          "score": 0.7662965655326843,
+          "prev_id": "mohanan_2019/VII-A/0",
+          "paper_id": "mohanan_2019",
+          "next_id": "mohanan_2019/VII-A/2",
+          "path": "VII. PERFORMANCE COMPARISON AND DISCUSSION > A. Comparison of Computation Speeds",
+          "section_id": "VII-A",
+          "title": "Toward Real-Time Autonomous Target Area Protection: Theory and Implementation"
+        },
+        {
+          "chunk_id": "mohanan_2019/VI/4",
+          "text": "PC (24) PT = k 1 2\nand substituting (24) into (21)\n= 1 + 1 − 2 cos θ. (25) CTPT 2 k 2 2 k 2\nwhere both k 2 and k 3 are functions of (kk 0 , k k 1 , θ) given by (30) and (31), respectively. Although the expression of φPP in (29) appears complex, it is of the form φPP = f (k (kk 0 , k k 1 , θ) , using which values of φPP can be tabulated for different values of k 0, k 1, and θ .\nSummarizing, given the three variables k 0, k 1, and θ , the expressions used for calculating a unique value for φP are\nk 2 = k 01 − k 1 2 (30) k 3 = k 2 2 − 2 k 2 cos θ + 1 (31) ⎛ k 1 2 k 2 2 sin2 θ ⎞ φP = sin −1 (32) ⎜⎝ k 3 k 1 2 ± 2 k 1| k 2 √ cos k 3 θ −1| + 1 ⎟⎠ .",
+          "score": 0.7643484473228455,
+          "path": "VI. REFORMULATING THE COIP GUIDANCE LAW",
+          "title": "Toward Real-Time Autonomous Target Area Protection: Theory and Implementation",
+          "paper_id": "mohanan_2019",
+          "next_id": "mohanan_2019/VII-A/0",
+          "section_id": "VI",
+          "prev_id": "mohanan_2019/VI/3"
+        }
+      ],
+      "parts": {
+        "contributions": true
+      }
+    },
+    "chain": {
+      "answer": "The paper lists four original contributions focused on creating a real-time, autonomous solution for Target Area Protection. First, it developed a new algorithm to compute an optimal guidance law suitable for real-time use on fully autonomous systems [mohanan_2019, Section V-B]. Second, it created a lookup table strategy for this law that minimizes memory usage while enabling faster implementation [mohanan_2019, Section V-B]. Third, it provided experimental verification of these methods using mobile robots in a test bed [mohanan_2019, Section V-B]. Finally, it proved two mathematical lemmas and theorems defining the optimal pursuer strategy when the target is within the evader's dominance region [mohanan_2019, Section V-B]. These contributions collectively enable the practical deployment of an autonomous interception solution by solving specific computational and implementation challenges. In general, pursuit-evasion games involve a chase between two agents where one tries to capture the other while the second tries to avoid it; this work addresses how computers can make fast decisions for such chases without needing human input or heavy processing power.",
+      "chunks": [
+        {
+          "chunk_id": "mohanan_2019/V-B/0",
+          "text": "The original contributions of this paper are as follows.\n- 1) A new algorithm for computing the optimal COIP law which is amenable for implementation in real time and on completely autonomous systems.\n- 2) A lookup table strategy for the optimal COIP law, with minimal memory requirements, enabling a faster realtime implementation.\n- 3) Experimental verification of the optimal COIP law on a test bed consisting of mobile robots.\n- 4) Lemma 1 and Theorem 1 which give the optimal strategy of the pursuer when the target lies in the evader’s dominance region.\nEach of the contributions of this brief solves a specific part of the problem statement of interest, and thus are enablers for a real-time autonomous implementation of the solution to the TGP.",
+          "score": 0.7868019938468933,
+          "paper_id": "mohanan_2019",
+          "prev_id": "mohanan_2019/V-A/0",
+          "path": "V. PROBLEM STATEMENT AND CONTRIBUTIONS > B. Original Contributions",
+          "title": "Toward Real-Time Autonomous Target Area Protection: Theory and Implementation",
+          "section_id": "V-B",
+          "next_id": "mohanan_2019/VI/0",
+          "rank": 0
+        },
+        {
+          "chunk_id": "mohanan_2019/V-A/0",
+          "text": "This paper addresses three problems that form part of the real-time autonomous solution for the TGP.\n- 1) Find the optimal guidance law (COIP) for the pursuer in the TGP, in real time.\n- 2) Reformulate the COIP for implementation on completely autonomous systems.\n- 3) Find out the optimal strategy for the pursuer when the target is located in the evader’s dominance region.\nFor all the cases, it is assumed that both the pursuer and evader have all information pertaining to the environment and each other, at all instants.",
+          "score": 0.7840815782546997,
+          "section_id": "V-A",
+          "next_id": "mohanan_2019/V-B/0",
+          "path": "V. PROBLEM STATEMENT AND CONTRIBUTIONS > A. Problem Statement",
+          "title": "Toward Real-Time Autonomous Target Area Protection: Theory and Implementation",
+          "prev_id": "mohanan_2019/IV/1",
+          "paper_id": "mohanan_2019",
+          "rank": 1
+        },
+        {
+          "chunk_id": "mohanan_2019/I/3",
+          "text": "This brief is organized as follows. In Section II problems that are closely related to TGP are discussed. In Section III existing solutions to the TGP are presented. In Section IV, the expressions for the COIP guidance law derived in [1] are presented. In Section V, the problem statement and the contributions of this brief are made clear. A real-time implementable form of the COIP law is derived in Section VI. A comparison of the computation speeds of the original COIP, the reformulated COIP, and its lookup table implementation is presented in Section VII-A. Sections VII-B and VII-C provide details on the suitability of the reformulated law for real time autonomous agents. Section VIII presents experiments that validate the reformulated COIP and the corresponding lookup table implementation. In Section IX, the case where the target T lies in the evader E ’s dominance region is analyzed and an optimal guidance law for the pursuer P is derived. This brief concludes with a discussion of the results in Section X.",
+          "score": 0.7826316356658936,
+          "section_id": "I",
+          "paper_id": "mohanan_2019",
+          "prev_id": "mohanan_2019/I/2",
+          "path": "I. INTRODUCTION",
+          "next_id": "mohanan_2019/II/0",
+          "title": "Toward Real-Time Autonomous Target Area Protection: Theory and Implementation",
+          "rank": 2
+        },
+        {
+          "chunk_id": "mohanan_2019/VIII/1",
+          "text": "The close match between both the sets of trajectories in Fig. 5 verifies that the proposed new algorithm successfully controls the pursuer agent autonomously to intercept the evader before the target is captured. A video demonstrating the above experiment can be seen at [17].",
+          "score": 0.7757785320281982,
+          "path": "VIII. EXPERIMENTAL VALIDATION",
+          "section_id": "VIII",
+          "prev_id": "mohanan_2019/VIII/0",
+          "paper_id": "mohanan_2019",
+          "title": "Toward Real-Time Autonomous Target Area Protection: Theory and Implementation",
+          "next_id": "mohanan_2019/IX/0",
+          "rank": 3
+        },
+        {
+          "chunk_id": "mohanan_2019/VI/1",
+          "text": "In △ CPI, using the cosine rule\nPI 2 = CI 2 + PC 2 − 2 . CI.PC . cos ψ = R 2 + PC 2 − 2 .R. PC . cos ψ. (15) (15) by R 2 , it is seen that = 1 + − 2 cos ψ. (16) Let PI R 2 PC R 2 PC R\nDividing (15) by R^2 , it is seen that\nUsing (12) and (13)\nPC (17) R = k 1 1\nand therefore, (16) becomes\n= 1 + 1 − 2 cos ψ. (18) PI R 2 k 1 2 k 1\nSubstituting (25) into (20)\nsin 2 θ sin 2 ψ = 1 + k 1 2 2 − k 2 2 cos θ k 2 2 sin2 θ = (26) k 2 2 − 2 k 2 cos θ + 1\nk 3 = k 2 2 − 2 k 2 cos θ + 1 . (27)\nTherefore, (26) becomes\n2 sin2 θ sin 2 ψ = k 2 . (28) k 3\nSubstituting (28) into (19)",
+          "score": 0.7733162045478821,
+          "next_id": "mohanan_2019/VI/2",
+          "paper_id": "mohanan_2019",
+          "section_id": "VI",
+          "title": "Toward Real-Time Autonomous Target Area Protection: Theory and Implementation",
+          "prev_id": "mohanan_2019/VI/0",
+          "path": "VI. REFORMULATING THE COIP GUIDANCE LAW",
+          "rank": 4
+        }
+      ],
+      "problems": [],
+      "trace": "PLAN\n  1. real-time autonomous target area protection\n\nFIND PAPERS\n  real-time autonomous target area protection: mohanan_2019, lee_2024, mohanan_2020\n\nSEARCH\n  mohanan_2019: mohanan_2019/V-B/0, mohanan_2019/V-A/0, mohanan_2019/I/3, mohanan_2019/VIII/1, mohanan_2019/VI/1\n\nANSWER from 5 of 5 passages found\n\nCHECK failed\n  - The answer has no citations. Every claim about a paper needs one, for example [lee_2024, Section IV-B].\n\nANSWER from 5 of 5 passages found\n\nCHECK passed",
+      "parts": {
+        "contributions": true
+      }
+    }
+  },
+  "Compare what the players are assumed to know in three papers: the differential game of incomplete information, missile guidance with bearings-only measurements, and target guarding with noise-corrupted measurements.": {
+    "question": "Compare what the players are assumed to know in three papers: the differential game of incomplete information, missile guidance with bearings-only measurements, and target guarding with noise-corrupted measurements.",
+    "correct": [
+      "hexner_1979/Abstract/0",
+      "hexner_1979/1/4",
+      "hexner_1979/2/0",
+      "hexner_1979/5/0",
+      "hexner_1979/6/0",
+      "shima_2013/Abstract/0",
+      "shima_2013/I/1",
+      "shima_2013/I/2",
+      "shima_2013/II/0",
+      "shima_2013/II-A/0",
+      "shima_2013/VI/0",
+      "mohanan_2020/Abstract/0",
+      "mohanan_2020/1/3",
+      "mohanan_2020/2/3",
+      "mohanan_2020/3/0",
+      "mohanan_2020/3/1",
+      "mohanan_2020/4.2/2",
+      "mohanan_2020/7/0",
+      "mohanan_2020/8/0"
+    ],
+    "plain": {
+      "answer": "The provided passages do not contain information about \"target guarding with noise-corrupted measurements,\" so a comparison across all three topics is impossible based on these texts. Regarding the two available papers, Hexner (1979) describes a differential game where Player 1 knows the exact location of a target point while Player 2 only has a probability distribution for it; both players aim to minimize terminal miss distance using optimal strategies derived from a zero-sum framework. In contrast, Shima (2013) discusses missile guidance laws where the system does not need to know the opponent's specific strategy beforehand, but instead relies on an estimate of target maneuvers and time-to-go to guarantee capture regions. The key difference is that Hexner focuses on solving for optimal strategies under asymmetric information about a static point, whereas Shima emphasizes using dynamic estimates and maneuvering to improve observability when tracking moving targets with limited sensor data like bearings-only measurements.",
+      "chunks": [
+        {
+          "chunk_id": "hexner_1979/6/0",
+          "text": "In this paper, we have formulated and solved a differential game of incomplete information. We have obtained explicit expressions for both the value of the game and the two players' optimal strategies.\nIn the differential game of incomplete information considered in this paper, the cost function depended on a parameter 0. At the start of the game only Player 1 knows the value of this parameter; however, Player 2 does have a (subjective) probability distribution for the parameter.\nWe have shown that, in spite of their widely differing information structures, the optimal behavior of the two players is remarkably similar. Prior to a point in time T2p+l within the duration of the game, the two players behave as if both had only Player 2's probability distribution as their prior information; subsequent to time T2p÷l, the two players behave as if both knew the value of the parameter 0. The sole advantage that Player i can reap from his superior information is the ability to choose the demarcation point T2,+1 between the two types of behavior.",
+          "score": 0.806765615940094,
+          "next_id": "hexner_1979/7/0",
+          "section_id": "6",
+          "paper_id": "hexner_1979",
+          "title": "A differential game of incomplete information",
+          "prev_id": "hexner_1979/5/8",
+          "path": "6. Conclusions"
+        },
+        {
+          "chunk_id": "hexner_1979/1/2",
+          "text": "A reasonable strategy for Player 2 is to use a homing strategy aimed at his estimate of the location of the point 0. Further, Player 2 may be able to refine his estimate of 0 by using his observations of Player l's path. This refinement of Player 2's estimate of 0 is possible if Player 1 carries out his goal of approaching the point O, since Player 2 by measuring Player l's heading and velocity can then calculate the location of the point 0. Player 1, knowing this, may use random strategies or may otherwise try to mislead Player 2. Therefore, the central issues of the problem are: (i) how should Player 1 maneuver so as to get as close as possible to his target, 0, while revealing as little as possible about its location to Player 2; and (ii) how should Player 2 process his observations of Player l's path in order to filter out Player l's maneuvers designed to confuse Player 2 in the latter's attempt to refine his estimate of 0. These two questions are strongly interrelated, and thus are best considered simultaneously. We therefore formulate our problem as a zero-sum differential game of incomplete information.",
+          "score": 0.8028810024261475,
+          "prev_id": "hexner_1979/1/1",
+          "title": "A differential game of incomplete information",
+          "section_id": "1",
+          "paper_id": "hexner_1979",
+          "next_id": "hexner_1979/1/3",
+          "path": "1. Introduction"
+        },
+        {
+          "chunk_id": "hexner_1979/1/3",
+          "text": "In this differential game formulation of the problem, each player controls a dynamic system. Each player wishes to minimize his terminal miss distance to a point O, which is on a line, while maximizing the other player's terminal miss distance. The location of the point 0 is known only to Player 1; however, Player 2 has a subjective probability distribution for 0. As the solution of this game, we obtain both Player l's optimal maneuvers and an algorithm used by Player 2 to process his observations of Player l's path. Further, since we obtain the two players' strategies as the solution of a zero-sum game, knowledge of the other player's strategy will help neither player to improve his own. Thus, Player i would not change his maneuvers if he knew Player 2's data-processing algorithm, and Player 2 cannot improve his algorithm from prior knowledge of Player l's maneuvers.",
+          "score": 0.802066445350647,
+          "title": "A differential game of incomplete information",
+          "section_id": "1",
+          "path": "1. Introduction",
+          "prev_id": "hexner_1979/1/2",
+          "next_id": "hexner_1979/1/4",
+          "paper_id": "hexner_1979"
+        },
+        {
+          "chunk_id": "hexner_1979/Abstract/0",
+          "text": "In this paper, we study a differential game of incomplete information. In such a game, the cost function depends on parameter 0~ At the start of the game, only one of the players knows the value of this parameter, while the other player has only a (subjective) probabiiity distribution for the parameter. We obtain explicit expressions for both the value of the game and the two players' optimal strategies.\nKey Words. Differential games, incomplete information, homing problem.",
+          "score": 0.798163115978241,
+          "paper_id": "hexner_1979",
+          "title": "A differential game of incomplete information",
+          "path": "Abstract",
+          "section_id": "Abstract",
+          "prev_id": "",
+          "next_id": "hexner_1979/1/0"
+        },
+        {
+          "chunk_id": "shima_2013/I/1",
+          "text": "Guidance laws can also be implemented in the framework of a differential game. The so-called pursuit evasion guidance laws do not require the missile guidance system to know the opponent’s strategy. The game formulation also provides capture regions where finite miss distance is guaranteed. Gutman and Leitmann [4] proposed a simple pursuit evasion game between two players with constant speeds and constant bounds, on lateral acceleration in the neighborhood of a collision course. Later formulations include first-order pursuer dynamics [5] and evader dynamics [6]. The implementation of such advanced laws requires the guidance system to be provided with an estimate of the target maneuver and the time to go tgo . In the case of bearings-only, such measures are usually unobservable as the range is not directly available.\nA solution to improve range observability is to maneuver away from the collision triangle: this causes the line of sight to rotate and gives some insights about the relative range. The Cramer-Rao lower bound was used in [7] to demonstrate that it is impossible to estimate range without maneuvers and to analyze the effects of such maneuvers on estimation accuracy.",
+          "score": 0.7936485409736633,
+          "title": "Differential games missile guidance with bearings-only measurements",
+          "paper_id": "shima_2013",
+          "prev_id": "shima_2013/I/0",
+          "section_id": "I",
+          "next_id": "shima_2013/I/2",
+          "path": "I. INTRODUCTION"
+        }
+      ],
+      "parts": {
+        "hexner_1979": true,
+        "shima_2013": true,
+        "mohanan_2020": false
+      }
+    },
+    "agent": {
+      "answer": "In the differential game of incomplete information, Player 1 knows the exact value of a hidden parameter while Player 2 only has a probability distribution for it; in missile guidance with bearings-only measurements, neither player knows the range or collision speed directly, forcing reliance on maneuvers to estimate these values; and in target guarding with noise-corrupted measurements, the pursuer receives inaccurate sensor data that can cause significant errors in estimating the evader's position and speed.\n\nThe first paper describes a scenario where one player possesses superior knowledge about a specific parameter (like a point location) while the other relies on statistical probabilities. The authors show that despite this information gap, both players eventually converge to similar behaviors, with the informed player only gaining the ability to choose when to switch strategies. In contrast, the second paper focuses on missile guidance where the lack of range data creates a conflict: better guidance laws require accurate estimates, but bearings-only sensors make range unobservable without specific maneuvers. The third paper addresses real-world noise in sensor data, noting that even optimal strategies can fail if the pursuer deviates from them due to corrupted measurements, which allows the evader to win. These works collectively highlight how information asymmetry and measurement errors fundamentally alter pursuit-evasion dynamics, shifting focus from theoretical optimality to practical robustness against uncertainty.\n\nIn general, these studies demonstrate that incomplete or noisy information is a critical challenge in dynamic games, requiring strategies that account for estimation errors rather than assuming perfect knowledge.",
+      "chunks": [
+        {
+          "chunk_id": "hexner_1979/6/0",
+          "text": "In this paper, we have formulated and solved a differential game of incomplete information. We have obtained explicit expressions for both the value of the game and the two players' optimal strategies.\nIn the differential game of incomplete information considered in this paper, the cost function depended on a parameter 0. At the start of the game only Player 1 knows the value of this parameter; however, Player 2 does have a (subjective) probability distribution for the parameter.\nWe have shown that, in spite of their widely differing information structures, the optimal behavior of the two players is remarkably similar. Prior to a point in time T2p+l within the duration of the game, the two players behave as if both had only Player 2's probability distribution as their prior information; subsequent to time T2p÷l, the two players behave as if both knew the value of the parameter 0. The sole advantage that Player i can reap from his superior information is the ability to choose the demarcation point T2,+1 between the two types of behavior.",
+          "score": 0.6936889290809631,
+          "title": "A differential game of incomplete information",
+          "next_id": "hexner_1979/7/0",
+          "section_id": "6",
+          "paper_id": "hexner_1979",
+          "prev_id": "hexner_1979/5/8",
+          "path": "6. Conclusions",
+          "rank": 0
+        },
+        {
+          "chunk_id": "shima_2013/II-A/0",
+          "text": "Guidance laws such as MEL and differential games based laws require an accurate estimate of the engagement’s tgo . This is related to the knowledge of the relative distance R and of the collision speed VC between the missile and the target. If a collision triangle is maintained, tgo can be estimated as\nt ˆ go = R (5) VC\nIf CC conditions hold, the range cannot be reconstructed from bearings-only measurements and thus the guidance law cannot be properly implemented. There is a conflict between the optimal guidance strategy and range estimation:\nthe better the former is applied, the worst the latter results. A poor range estimation will result in a poor engagement performance.\nIn order to solve this issue, information from the outputs of the filter can be exploited. Ham et al. [11] outlined a relationship between the eigenvalues of the filter error covariance matrix P , properly normalized, and the observability of the system. The largest eigenvalue is related to the variance of the state or to the linear combination of the states that is hardly observable. The smallest eigenvalue is associated with the most observable states.",
+          "score": 0.5869829058647156,
+          "paper_id": "shima_2013",
+          "next_id": "shima_2013/II-A/1",
+          "section_id": "II-A",
+          "path": "II. ENGAGEMENT DESCRIPTION > A. Combined guidance-estimation problem",
+          "prev_id": "shima_2013/II/1",
+          "title": "Differential games missile guidance with bearings-only measurements",
+          "rank": 0
+        },
+        {
+          "chunk_id": "mohanan_2020/2/1",
+          "text": "There are also various solutions to stochastic PE games existing in literature, where pursuer has imperfect measurements of evader’s position and speed. The work in [10] illustrates an iterative algorithm for a PE game, where the solution was derived using a Bayesian game theoretic framework. Upper bounds on the expected capture time were found in [13], [31] and [7]. But the dynamics of the players in PE games are different from that of the TGP. Also, attempts to find strategies of players in stochastic version of TGP are not known (to the best of authors’ knowledge). A pursuit-evasion game under conditions of partial information availability was studied in [8]. Here also, there was no target involved and the objective was to find optimal player accelerations satisfying certain bounds. The approaches to solve for the strategies of players in a general stochastic pursuit-evasion game cannot be applied directly to the particular case of TGP, as both the games are completely different in terms of the objectives of the players.",
+          "score": 0.6379550695419312,
+          "path": "2. Motivation and related work",
+          "title": "The Target Guarding Problem: A real time solution for noise corrupted measurements",
+          "prev_id": "mohanan_2020/2/0",
+          "paper_id": "mohanan_2020",
+          "section_id": "2",
+          "next_id": "mohanan_2020/2/2",
+          "rank": 0
+        },
+        {
+          "chunk_id": "hexner_1979/5/0",
+          "text": "We recall that the main issues of our problems are: (i) how should Player 1 maneuver so as to approach as closely as possible his target while at the same time revealing to Player 2 as little as possible about the location of the point ®; and (ii) what algorithm should Player 2 use to process his observations of Player l's path so as to refine his estimate of the location of the point ®. The difficulty in choosing an algorithm for Player 2 is that Player 1 may use random strategies or may otherwise try to mislead the former in his quest to learn the location of the point 19.\nAt the start of the game, Player 1 knows the value of the parameter 0, while Player 2 has available only a (subjective) probability distribution for the value of the parameter 0. Let us consider how Player 1 can take advantage of his superior a priori information. Suppose that, at some point in time ta, Player 1 uses the control signal\n51 = o. (58)",
+          "score": 0.6925939917564392,
+          "title": "A differential game of incomplete information",
+          "section_id": "5",
+          "prev_id": "hexner_1979/4/7",
+          "next_id": "hexner_1979/5/1",
+          "paper_id": "hexner_1979",
+          "path": "5. Discussion",
+          "rank": 1
+        },
+        {
+          "chunk_id": "shima_2013/I/1",
+          "text": "Guidance laws can also be implemented in the framework of a differential game. The so-called pursuit evasion guidance laws do not require the missile guidance system to know the opponent’s strategy. The game formulation also provides capture regions where finite miss distance is guaranteed. Gutman and Leitmann [4] proposed a simple pursuit evasion game between two players with constant speeds and constant bounds, on lateral acceleration in the neighborhood of a collision course. Later formulations include first-order pursuer dynamics [5] and evader dynamics [6]. The implementation of such advanced laws requires the guidance system to be provided with an estimate of the target maneuver and the time to go tgo . In the case of bearings-only, such measures are usually unobservable as the range is not directly available.\nA solution to improve range observability is to maneuver away from the collision triangle: this causes the line of sight to rotate and gives some insights about the relative range. The Cramer-Rao lower bound was used in [7] to demonstrate that it is impossible to estimate range without maneuvers and to analyze the effects of such maneuvers on estimation accuracy.",
+          "score": 0.5735456347465515,
+          "next_id": "shima_2013/I/2",
+          "title": "Differential games missile guidance with bearings-only measurements",
+          "path": "I. INTRODUCTION",
+          "paper_id": "shima_2013",
+          "prev_id": "shima_2013/I/0",
+          "section_id": "I",
+          "rank": 1
+        },
+        {
+          "chunk_id": "mohanan_2020/8/0",
+          "text": "In this work, the Target Guarding Game with two players, under noisy conditions was analysed. A real-time algorithm to derive the pursuer’s optimal path, from the noisy evader data, was designed. Both simulations and experiments corroborate the success of the pursuer’s strategy in intercepting the evader in the presence of noisy data. Future work would attempt to translate the algorithm for the case of multiple players and targets, and also to find bounds on the capture times.",
+          "score": 0.626356840133667,
+          "paper_id": "mohanan_2020",
+          "section_id": "8",
+          "path": "8. Conclusion and future work",
+          "prev_id": "mohanan_2020/7/0",
+          "next_id": "mohanan_2020/Appendix A/0",
+          "title": "The Target Guarding Problem: A real time solution for noise corrupted measurements",
+          "rank": 1
+        },
+        {
+          "chunk_id": "hexner_1979/1/3",
+          "text": "In this differential game formulation of the problem, each player controls a dynamic system. Each player wishes to minimize his terminal miss distance to a point O, which is on a line, while maximizing the other player's terminal miss distance. The location of the point 0 is known only to Player 1; however, Player 2 has a subjective probability distribution for 0. As the solution of this game, we obtain both Player l's optimal maneuvers and an algorithm used by Player 2 to process his observations of Player l's path. Further, since we obtain the two players' strategies as the solution of a zero-sum game, knowledge of the other player's strategy will help neither player to improve his own. Thus, Player i would not change his maneuvers if he knew Player 2's data-processing algorithm, and Player 2 cannot improve his algorithm from prior knowledge of Player l's maneuvers.",
+          "score": 0.6860907077789307,
+          "prev_id": "hexner_1979/1/2",
+          "section_id": "1",
+          "title": "A differential game of incomplete information",
+          "path": "1. Introduction",
+          "paper_id": "hexner_1979",
+          "next_id": "hexner_1979/1/4",
+          "rank": 2
+        },
+        {
+          "chunk_id": "shima_2013/Abstract/0",
+          "text": "Observability in engagements with bearings-only measurements is a crucial factor in a homing loop. Under collision course conditions, one does not have information on range, which may result in poor performance when employing guidance laws that require estimation of the target maneuver, such as augmented proportional navigation. Maneuvering away from the collision triangle can improve the performance of the engagement because, by altering the line of sight, the bearing measurement will return some insights on the range. This work is focused on the design criteria of the maneuver. Rather than trying to optimize the maneuver with respect to some cost function, one can start by analyzing the eigenvalues of the error covariance matrix of the Kalman filter in the homing loop, properly normalized. They give, in fact, a measure of the observability of the system. A new guidance strategy is proposed, which exploits the information from the eigenvalues in the framework of a pursuit evasion differential game. A comparison of the new strategy with the classic solution of the differential game on a set of Monte Carlo samples, indicates that the proposed solution improves the performance of the engagement in terms of miss distance.",
+          "score": 0.572265088558197,
+          "section_id": "Abstract",
+          "paper_id": "shima_2013",
+          "next_id": "shima_2013/I/0",
+          "prev_id": "",
+          "path": "Abstract",
+          "title": "Differential games missile guidance with bearings-only measurements",
+          "rank": 2
+        },
+        {
+          "chunk_id": "mohanan_2020/3/0",
+          "text": "It has been shown in [9] and [21], that if the pursuer deviates from his optimal strategy for a sufficiently long time, it could be possible for the evader to win the game, even if he starts from an initially disadvantaged position. This can happen due to a multiple reasons like corruption of sensor data. If the evader’s position and speed measurements are noise corrupted, the pursuer obtains inaccurate data to operate upon, causing an error in the calculation of the pursuer heading angle. This results in the pursuer path becoming sub optimal, eventually enabling the evader to win the game. Thus, it is important to analyze the TGP under noisy conditions.\nThe following are the main contributions of this work:\n- A dynamic model for the players when the evader data is corrupted by noise. This model includes an EKF to act upon the noisy evader data.\n- A strategy for the pursuer enabling effective decision making in real time.\n- Experimental verification of the real time strategy on a test bed consisting of mobile robots.\nThe following are the assumptions made throughout the rest of the paper:",
+          "score": 0.6159880757331848,
+          "title": "The Target Guarding Problem: A real time solution for noise corrupted measurements",
+          "section_id": "3",
+          "paper_id": "mohanan_2020",
+          "next_id": "mohanan_2020/3/1",
+          "prev_id": "mohanan_2020/2/3",
+          "path": "3. Problem statement and contributions",
+          "rank": 2
+        }
+      ],
+      "steps": 2,
+      "parts": {
+        "hexner_1979": true,
+        "shima_2013": true,
+        "mohanan_2020": true
+      },
+      "trace": "PLAN\n  1. differential game of incomplete information\n  2. missile guidance with bearings-only measurements\n  3. target guarding with noise-corrupted measurements\n\nSTEP 1   available: find_papers\n  -> find_papers(query='differential game of incomplete information')\n     found hexner_1979, bakolas_2021, shima_2013\n  -> find_papers(query='missile guidance with bearings-only measurements')\n     found shima_2013, mohanan_2020, mohanan_2019\n  -> find_papers(query='target guarding with noise-corrupted measurements')\n     found mohanan_2020, lee_2024, mohanan_2019\n\nSTEP 2   available: find_papers, list_sections, search_chunks\n  -> search_chunks(query='what players are assumed to know information knowledge assumptions', paper_id='hexner_1979')\n     found hexner_1979/6/0, hexner_1979/5/0, hexner_1979/1/3\n  -> search_chunks(query='what players are assumed to know information knowledge assumptions', paper_id='shima_2013')\n     found shima_2013/II-A/0, shima_2013/I/1, shima_2013/Abstract/0\n  -> search_chunks(query='what players are assumed to know information knowledge assumptions', paper_id='mohanan_2020')\n     found mohanan_2020/2/1, mohanan_2020/8/0, mohanan_2020/3/0\n\nANSWERING from 9 of 9 passages found"
+    },
+    "plain_wide": {
+      "chunks": [
+        {
+          "chunk_id": "hexner_1979/6/0",
+          "text": "In this paper, we have formulated and solved a differential game of incomplete information. We have obtained explicit expressions for both the value of the game and the two players' optimal strategies.\nIn the differential game of incomplete information considered in this paper, the cost function depended on a parameter 0. At the start of the game only Player 1 knows the value of this parameter; however, Player 2 does have a (subjective) probability distribution for the parameter.\nWe have shown that, in spite of their widely differing information structures, the optimal behavior of the two players is remarkably similar. Prior to a point in time T2p+l within the duration of the game, the two players behave as if both had only Player 2's probability distribution as their prior information; subsequent to time T2p÷l, the two players behave as if both knew the value of the parameter 0. The sole advantage that Player i can reap from his superior information is the ability to choose the demarcation point T2,+1 between the two types of behavior.",
+          "score": 0.806765615940094,
+          "title": "A differential game of incomplete information",
+          "paper_id": "hexner_1979",
+          "prev_id": "hexner_1979/5/8",
+          "section_id": "6",
+          "path": "6. Conclusions",
+          "next_id": "hexner_1979/7/0"
+        },
+        {
+          "chunk_id": "hexner_1979/1/2",
+          "text": "A reasonable strategy for Player 2 is to use a homing strategy aimed at his estimate of the location of the point 0. Further, Player 2 may be able to refine his estimate of 0 by using his observations of Player l's path. This refinement of Player 2's estimate of 0 is possible if Player 1 carries out his goal of approaching the point O, since Player 2 by measuring Player l's heading and velocity can then calculate the location of the point 0. Player 1, knowing this, may use random strategies or may otherwise try to mislead Player 2. Therefore, the central issues of the problem are: (i) how should Player 1 maneuver so as to get as close as possible to his target, 0, while revealing as little as possible about its location to Player 2; and (ii) how should Player 2 process his observations of Player l's path in order to filter out Player l's maneuvers designed to confuse Player 2 in the latter's attempt to refine his estimate of 0. These two questions are strongly interrelated, and thus are best considered simultaneously. We therefore formulate our problem as a zero-sum differential game of incomplete information.",
+          "score": 0.8028810024261475,
+          "title": "A differential game of incomplete information",
+          "path": "1. Introduction",
+          "next_id": "hexner_1979/1/3",
+          "paper_id": "hexner_1979",
+          "section_id": "1",
+          "prev_id": "hexner_1979/1/1"
+        },
+        {
+          "chunk_id": "hexner_1979/1/3",
+          "text": "In this differential game formulation of the problem, each player controls a dynamic system. Each player wishes to minimize his terminal miss distance to a point O, which is on a line, while maximizing the other player's terminal miss distance. The location of the point 0 is known only to Player 1; however, Player 2 has a subjective probability distribution for 0. As the solution of this game, we obtain both Player l's optimal maneuvers and an algorithm used by Player 2 to process his observations of Player l's path. Further, since we obtain the two players' strategies as the solution of a zero-sum game, knowledge of the other player's strategy will help neither player to improve his own. Thus, Player i would not change his maneuvers if he knew Player 2's data-processing algorithm, and Player 2 cannot improve his algorithm from prior knowledge of Player l's maneuvers.",
+          "score": 0.802066445350647,
+          "title": "A differential game of incomplete information",
+          "next_id": "hexner_1979/1/4",
+          "section_id": "1",
+          "path": "1. Introduction",
+          "prev_id": "hexner_1979/1/2",
+          "paper_id": "hexner_1979"
+        },
+        {
+          "chunk_id": "hexner_1979/Abstract/0",
+          "text": "In this paper, we study a differential game of incomplete information. In such a game, the cost function depends on parameter 0~ At the start of the game, only one of the players knows the value of this parameter, while the other player has only a (subjective) probabiiity distribution for the parameter. We obtain explicit expressions for both the value of the game and the two players' optimal strategies.\nKey Words. Differential games, incomplete information, homing problem.",
+          "score": 0.798163115978241,
+          "section_id": "Abstract",
+          "paper_id": "hexner_1979",
+          "prev_id": "",
+          "path": "Abstract",
+          "title": "A differential game of incomplete information",
+          "next_id": "hexner_1979/1/0"
+        },
+        {
+          "chunk_id": "shima_2013/I/1",
+          "text": "Guidance laws can also be implemented in the framework of a differential game. The so-called pursuit evasion guidance laws do not require the missile guidance system to know the opponent’s strategy. The game formulation also provides capture regions where finite miss distance is guaranteed. Gutman and Leitmann [4] proposed a simple pursuit evasion game between two players with constant speeds and constant bounds, on lateral acceleration in the neighborhood of a collision course. Later formulations include first-order pursuer dynamics [5] and evader dynamics [6]. The implementation of such advanced laws requires the guidance system to be provided with an estimate of the target maneuver and the time to go tgo . In the case of bearings-only, such measures are usually unobservable as the range is not directly available.\nA solution to improve range observability is to maneuver away from the collision triangle: this causes the line of sight to rotate and gives some insights about the relative range. The Cramer-Rao lower bound was used in [7] to demonstrate that it is impossible to estimate range without maneuvers and to analyze the effects of such maneuvers on estimation accuracy.",
+          "score": 0.7936485409736633,
+          "prev_id": "shima_2013/I/0",
+          "title": "Differential games missile guidance with bearings-only measurements",
+          "path": "I. INTRODUCTION",
+          "next_id": "shima_2013/I/2",
+          "section_id": "I",
+          "paper_id": "shima_2013"
+        },
+        {
+          "chunk_id": "hexner_1979/1/1",
+          "text": "Consider the following situation. At time 0, two opponents (Player 1 and Player 2) are each located inside their own territory on opposite sides of a common border. At time T, Player 1 will attack Player 2's territory. This attack is to take place on the common border at a point 0, known to Player 1. The location of point 0 is not known to Player 2; but, using other information available to him, he can generate a subjective probability distribution Fo(O). In order to maximize the chances of a successful attack, Player 1 would like to maneuver between time 0 and T so as to be as close as possible to the point 0 at time 7\". Similarly, Player 2, in order to increase his chances of successfully defending his territory, would also like to be as close as possible to the point 0 at time T. Also, for obvious reasons, each player prefers that the other one's position at time T be as far as possible from the point 0. Between times 0 to T, both players are free to observe each other's movements.",
+          "score": 0.7897137999534607,
+          "title": "A differential game of incomplete information",
+          "paper_id": "hexner_1979",
+          "path": "1. Introduction",
+          "next_id": "hexner_1979/1/2",
+          "prev_id": "hexner_1979/1/0",
+          "section_id": "1"
+        },
+        {
+          "chunk_id": "hexner_1979/5/0",
+          "text": "We recall that the main issues of our problems are: (i) how should Player 1 maneuver so as to approach as closely as possible his target while at the same time revealing to Player 2 as little as possible about the location of the point ®; and (ii) what algorithm should Player 2 use to process his observations of Player l's path so as to refine his estimate of the location of the point ®. The difficulty in choosing an algorithm for Player 2 is that Player 1 may use random strategies or may otherwise try to mislead the former in his quest to learn the location of the point 19.\nAt the start of the game, Player 1 knows the value of the parameter 0, while Player 2 has available only a (subjective) probability distribution for the value of the parameter 0. Let us consider how Player 1 can take advantage of his superior a priori information. Suppose that, at some point in time ta, Player 1 uses the control signal\n51 = o. (58)",
+          "score": 0.782307505607605,
+          "title": "A differential game of incomplete information",
+          "next_id": "hexner_1979/5/1",
+          "prev_id": "hexner_1979/4/7",
+          "section_id": "5",
+          "paper_id": "hexner_1979",
+          "path": "5. Discussion"
+        },
+        {
+          "chunk_id": "shima_2013/Abstract/0",
+          "text": "Observability in engagements with bearings-only measurements is a crucial factor in a homing loop. Under collision course conditions, one does not have information on range, which may result in poor performance when employing guidance laws that require estimation of the target maneuver, such as augmented proportional navigation. Maneuvering away from the collision triangle can improve the performance of the engagement because, by altering the line of sight, the bearing measurement will return some insights on the range. This work is focused on the design criteria of the maneuver. Rather than trying to optimize the maneuver with respect to some cost function, one can start by analyzing the eigenvalues of the error covariance matrix of the Kalman filter in the homing loop, properly normalized. They give, in fact, a measure of the observability of the system. A new guidance strategy is proposed, which exploits the information from the eigenvalues in the framework of a pursuit evasion differential game. A comparison of the new strategy with the classic solution of the differential game on a set of Monte Carlo samples, indicates that the proposed solution improves the performance of the engagement in terms of miss distance.",
+          "score": 0.7775013446807861,
+          "prev_id": "",
+          "path": "Abstract",
+          "title": "Differential games missile guidance with bearings-only measurements",
+          "next_id": "shima_2013/I/0",
+          "section_id": "Abstract",
+          "paper_id": "shima_2013"
+        },
+        {
+          "chunk_id": "shima_2013/V/0",
+          "text": "Two nonlinear simulations were conducted to test the validity of the strategies, one without target maneuvers and one with target maneuvers. Being the latter a more general case, the former is nevertheless interesting because it is more difficult from the observability point of view.\nThe two different scenarios are described in section V-A. The performances of the two strategies will be compared in terms of miss distance. The comparison will be made on a set of 200 Monte Carlo samples. Each sample differs from the others by the initial guesses given to the estimator and by the initial value of γ T and γ M . The stopping criterion for the simulation is when R^˙ > 0.",
+          "score": 0.777435839176178,
+          "path": "V. NONLINEAR STOCHASTIC SIMULATIONS",
+          "paper_id": "shima_2013",
+          "title": "Differential games missile guidance with bearings-only measurements",
+          "next_id": "shima_2013/V-A/0",
+          "section_id": "V",
+          "prev_id": "shima_2013/IV/1"
+        },
+        {
+          "chunk_id": "shima_2013/VI/0",
+          "text": "This paper has presented a new approach to missile guidance driven by bearings-only measurements. A major problem with this kind of application is range unobservability. The new approach embeds the analysis of the error covariance matrix from the homing loop integrated Kalman filter into a pursuit evasion differential game. The information from the filter is used to determine which missile maneuver improves range observability the most. Within a pursuit-evasion game the state space is divided to capture and avoidance zones. In the capture zones maneuvering does not impact the miss distance of the engagement, but it does improve the observability of the range. A new guidance strategy that makes the missile maneuver improve observability in the capture zones has been defined. Two nonlinear simulations on a set of Monte Carlo samples have been conducted in order to test the effectiveness of the new strategy against the classic approach. The study has demonstrated that the new approach enhances the range estimation and the overall engagement performance, both in the absence and in the presence of target maneuvers.\nFig. 10. CDF - MT",
+          "score": 0.7759097814559937,
+          "title": "Differential games missile guidance with bearings-only measurements",
+          "path": "VI. CONCLUSIONS",
+          "paper_id": "shima_2013",
+          "prev_id": "shima_2013/V-D/1",
+          "section_id": "VI",
+          "next_id": ""
+        }
+      ],
+      "parts": {
+        "hexner_1979": true,
+        "shima_2013": true,
+        "mohanan_2020": false
+      }
+    },
+    "chain": {
+      "answer": "In the differential game of incomplete information, Player 1 knows the exact location of a hidden point O while Player 2 only possesses a subjective probability distribution for it; both players share this asymmetry where Player 1 can choose when to reveal the truth [hexner_1979, Section 6]. In missile guidance with bearings-only measurements, neither player knows the target's range initially because the line-of-sight rotation is insufficient to estimate distance without maneuvering away from a collision course [shima_2013, Section I]. In the target guarding game with noise-corrupted measurements, the pursuer must derive an optimal path using noisy data from the evader, where the system relies on filters like the Extended Kalman Filter to process imperfect observations rather than relying solely on geometric maneuvers for observability [mohanan_2020, Section 4.3]. The core difference lies in how information is acquired: the first paper treats the hidden parameter as a static unknown that can be revealed at a specific time, whereas the other two papers focus on dynamic estimation where range or target state must be inferred through active maneuvering or filtering algorithms to overcome sensor limitations like noise or lack of direct range data. In general, these works illustrate how game theory and control theory address uncertainty in pursuit-evasion scenarios by either exploiting information asymmetry or improving observability through system design [hexner_1979, Section 6].",
+      "chunks": [
+        {
+          "chunk_id": "hexner_1979/6/0",
+          "text": "In this paper, we have formulated and solved a differential game of incomplete information. We have obtained explicit expressions for both the value of the game and the two players' optimal strategies.\nIn the differential game of incomplete information considered in this paper, the cost function depended on a parameter 0. At the start of the game only Player 1 knows the value of this parameter; however, Player 2 does have a (subjective) probability distribution for the parameter.\nWe have shown that, in spite of their widely differing information structures, the optimal behavior of the two players is remarkably similar. Prior to a point in time T2p+l within the duration of the game, the two players behave as if both had only Player 2's probability distribution as their prior information; subsequent to time T2p÷l, the two players behave as if both knew the value of the parameter 0. The sole advantage that Player i can reap from his superior information is the ability to choose the demarcation point T2,+1 between the two types of behavior.",
+          "score": 0.806765615940094,
+          "title": "A differential game of incomplete information",
+          "path": "6. Conclusions",
+          "next_id": "hexner_1979/7/0",
+          "paper_id": "hexner_1979",
+          "prev_id": "hexner_1979/5/8",
+          "section_id": "6",
+          "rank": 0
+        },
+        {
+          "chunk_id": "shima_2013/I/1",
+          "text": "Guidance laws can also be implemented in the framework of a differential game. The so-called pursuit evasion guidance laws do not require the missile guidance system to know the opponent’s strategy. The game formulation also provides capture regions where finite miss distance is guaranteed. Gutman and Leitmann [4] proposed a simple pursuit evasion game between two players with constant speeds and constant bounds, on lateral acceleration in the neighborhood of a collision course. Later formulations include first-order pursuer dynamics [5] and evader dynamics [6]. The implementation of such advanced laws requires the guidance system to be provided with an estimate of the target maneuver and the time to go tgo . In the case of bearings-only, such measures are usually unobservable as the range is not directly available.\nA solution to improve range observability is to maneuver away from the collision triangle: this causes the line of sight to rotate and gives some insights about the relative range. The Cramer-Rao lower bound was used in [7] to demonstrate that it is impossible to estimate range without maneuvers and to analyze the effects of such maneuvers on estimation accuracy.",
+          "score": 0.7936485409736633,
+          "title": "Differential games missile guidance with bearings-only measurements",
+          "paper_id": "shima_2013",
+          "path": "I. INTRODUCTION",
+          "prev_id": "shima_2013/I/0",
+          "section_id": "I",
+          "next_id": "shima_2013/I/2",
+          "rank": 0
+        },
+        {
+          "chunk_id": "mohanan_2020/2/1",
+          "text": "There are also various solutions to stochastic PE games existing in literature, where pursuer has imperfect measurements of evader’s position and speed. The work in [10] illustrates an iterative algorithm for a PE game, where the solution was derived using a Bayesian game theoretic framework. Upper bounds on the expected capture time were found in [13], [31] and [7]. But the dynamics of the players in PE games are different from that of the TGP. Also, attempts to find strategies of players in stochastic version of TGP are not known (to the best of authors’ knowledge). A pursuit-evasion game under conditions of partial information availability was studied in [8]. Here also, there was no target involved and the objective was to find optimal player accelerations satisfying certain bounds. The approaches to solve for the strategies of players in a general stochastic pursuit-evasion game cannot be applied directly to the particular case of TGP, as both the games are completely different in terms of the objectives of the players.",
+          "score": 0.756709635257721,
+          "path": "2. Motivation and related work",
+          "section_id": "2",
+          "prev_id": "mohanan_2020/2/0",
+          "title": "The Target Guarding Problem: A real time solution for noise corrupted measurements",
+          "next_id": "mohanan_2020/2/2",
+          "paper_id": "mohanan_2020",
+          "rank": 0
+        },
+        {
+          "chunk_id": "hexner_1979/1/2",
+          "text": "A reasonable strategy for Player 2 is to use a homing strategy aimed at his estimate of the location of the point 0. Further, Player 2 may be able to refine his estimate of 0 by using his observations of Player l's path. This refinement of Player 2's estimate of 0 is possible if Player 1 carries out his goal of approaching the point O, since Player 2 by measuring Player l's heading and velocity can then calculate the location of the point 0. Player 1, knowing this, may use random strategies or may otherwise try to mislead Player 2. Therefore, the central issues of the problem are: (i) how should Player 1 maneuver so as to get as close as possible to his target, 0, while revealing as little as possible about its location to Player 2; and (ii) how should Player 2 process his observations of Player l's path in order to filter out Player l's maneuvers designed to confuse Player 2 in the latter's attempt to refine his estimate of 0. These two questions are strongly interrelated, and thus are best considered simultaneously. We therefore formulate our problem as a zero-sum differential game of incomplete information.",
+          "score": 0.8028810024261475,
+          "paper_id": "hexner_1979",
+          "section_id": "1",
+          "title": "A differential game of incomplete information",
+          "next_id": "hexner_1979/1/3",
+          "path": "1. Introduction",
+          "prev_id": "hexner_1979/1/1",
+          "rank": 1
+        },
+        {
+          "chunk_id": "shima_2013/Abstract/0",
+          "text": "Observability in engagements with bearings-only measurements is a crucial factor in a homing loop. Under collision course conditions, one does not have information on range, which may result in poor performance when employing guidance laws that require estimation of the target maneuver, such as augmented proportional navigation. Maneuvering away from the collision triangle can improve the performance of the engagement because, by altering the line of sight, the bearing measurement will return some insights on the range. This work is focused on the design criteria of the maneuver. Rather than trying to optimize the maneuver with respect to some cost function, one can start by analyzing the eigenvalues of the error covariance matrix of the Kalman filter in the homing loop, properly normalized. They give, in fact, a measure of the observability of the system. A new guidance strategy is proposed, which exploits the information from the eigenvalues in the framework of a pursuit evasion differential game. A comparison of the new strategy with the classic solution of the differential game on a set of Monte Carlo samples, indicates that the proposed solution improves the performance of the engagement in terms of miss distance.",
+          "score": 0.7775013446807861,
+          "section_id": "Abstract",
+          "next_id": "shima_2013/I/0",
+          "prev_id": "",
+          "paper_id": "shima_2013",
+          "path": "Abstract",
+          "title": "Differential games missile guidance with bearings-only measurements",
+          "rank": 1
+        },
+        {
+          "chunk_id": "mohanan_2020/1/4",
+          "text": "This paper is organized as follows : A brief literature survey on games similar to the TGP has been provided in Section 2. In Section 3, the problem statement and the contributions of the paper are presented. Section 4.1 provides existing solutions to the TGP. In Section 4.2, a dynamic model of the evader’s maneuvers is presented. The Extended Kalman Filter is described in Section 4.3. The conditions enabling the pursuer to win the game is derived in Section 4.4 and a real time approach for implementing the same is discussed in 4.5. The simulation results and the tuning of the EKF parameters are presented in Section 5. Sections 6 and 7 presents the test-bed on which the real time algorithm is validated, and also the experimental results. Section 8 briefly presents the scope of future work.\nFig. 1. The Target Guarding Problem with Pursuer and Evader playing with equal velocities\nFig. 2. Game geometry when evader’s speed is less than pursuer’s speed. θ e is the optimal evader heading angle and θ p is the optimal pursuer heading angle, both measured with respect to the x-axis",
+          "score": 0.7363777756690979,
+          "next_id": "mohanan_2020/2/0",
+          "title": "The Target Guarding Problem: A real time solution for noise corrupted measurements",
+          "prev_id": "mohanan_2020/1/3",
+          "paper_id": "mohanan_2020",
+          "path": "1. Introduction",
+          "section_id": "1",
+          "rank": 1
+        },
+        {
+          "chunk_id": "hexner_1979/1/3",
+          "text": "In this differential game formulation of the problem, each player controls a dynamic system. Each player wishes to minimize his terminal miss distance to a point O, which is on a line, while maximizing the other player's terminal miss distance. The location of the point 0 is known only to Player 1; however, Player 2 has a subjective probability distribution for 0. As the solution of this game, we obtain both Player l's optimal maneuvers and an algorithm used by Player 2 to process his observations of Player l's path. Further, since we obtain the two players' strategies as the solution of a zero-sum game, knowledge of the other player's strategy will help neither player to improve his own. Thus, Player i would not change his maneuvers if he knew Player 2's data-processing algorithm, and Player 2 cannot improve his algorithm from prior knowledge of Player l's maneuvers.",
+          "score": 0.802066445350647,
+          "paper_id": "hexner_1979",
+          "title": "A differential game of incomplete information",
+          "prev_id": "hexner_1979/1/2",
+          "path": "1. Introduction",
+          "section_id": "1",
+          "next_id": "hexner_1979/1/4",
+          "rank": 2
+        },
+        {
+          "chunk_id": "shima_2013/V/0",
+          "text": "Two nonlinear simulations were conducted to test the validity of the strategies, one without target maneuvers and one with target maneuvers. Being the latter a more general case, the former is nevertheless interesting because it is more difficult from the observability point of view.\nThe two different scenarios are described in section V-A. The performances of the two strategies will be compared in terms of miss distance. The comparison will be made on a set of 200 Monte Carlo samples. Each sample differs from the others by the initial guesses given to the estimator and by the initial value of γ T and γ M . The stopping criterion for the simulation is when R^˙ > 0.",
+          "score": 0.777435839176178,
+          "paper_id": "shima_2013",
+          "section_id": "V",
+          "title": "Differential games missile guidance with bearings-only measurements",
+          "prev_id": "shima_2013/IV/1",
+          "next_id": "shima_2013/V-A/0",
+          "path": "V. NONLINEAR STOCHASTIC SIMULATIONS",
+          "rank": 2
+        },
+        {
+          "chunk_id": "mohanan_2020/8/0",
+          "text": "In this work, the Target Guarding Game with two players, under noisy conditions was analysed. A real-time algorithm to derive the pursuer’s optimal path, from the noisy evader data, was designed. Both simulations and experiments corroborate the success of the pursuer’s strategy in intercepting the evader in the presence of noisy data. Future work would attempt to translate the algorithm for the case of multiple players and targets, and also to find bounds on the capture times.",
+          "score": 0.7357901930809021,
+          "prev_id": "mohanan_2020/7/0",
+          "next_id": "mohanan_2020/Appendix A/0",
+          "paper_id": "mohanan_2020",
+          "path": "8. Conclusion and future work",
+          "section_id": "8",
+          "title": "The Target Guarding Problem: A real time solution for noise corrupted measurements",
+          "rank": 2
+        }
+      ],
+      "problems": [
+        "No passage from mohanan_2020, Section 4.3 was given, so do not cite it."
+      ],
+      "trace": "PLAN\n  1. differential game of incomplete information\n  2. missile guidance with bearings-only measurements\n  3. target guarding with noise-corrupted measurements\n\nFIND PAPERS\n  differential game of incomplete information: hexner_1979, bakolas_2021, shima_2013\n  missile guidance with bearings-only measurements: shima_2013, mohanan_2020, mohanan_2019\n  target guarding with noise-corrupted measurements: mohanan_2020, lee_2024, mohanan_2019\n\nSEARCH\n  hexner_1979: hexner_1979/6/0, hexner_1979/1/2, hexner_1979/1/3\n  shima_2013: shima_2013/I/1, shima_2013/Abstract/0, shima_2013/V/0\n  mohanan_2020: mohanan_2020/2/1, mohanan_2020/1/4, mohanan_2020/8/0\n\nANSWER from 9 of 9 passages found\n\nCHECK failed\n  - The answer has no citations. Every claim about a paper needs one, for example [lee_2024, Section IV-B].\n\nANSWER from 9 of 9 passages found\n\nCHECK failed\n  - No passage from mohanan_2020, Section 4.3 was given, so do not cite it.",
+      "parts": {
+        "hexner_1979": true,
+        "shima_2013": true,
+        "mohanan_2020": true
+      }
+    }
+  },
+  "How is the evader's position estimated from noisy measurements?": {
+    "question": "How is the evader's position estimated from noisy measurements?",
+    "correct": [],
+    "plain": {
+      "answer": "The evader's position is estimated using an Extended Kalman Filter (EKF) to correct for noise in sensor data like GPS or radar. In general, this method works by modeling the system dynamics and updating estimates based on noisy observations to produce a more accurate probability distribution of the evader's location. The paper states that while raw measurements are corrupted by Gaussian noise with specific covariance matrices, the EKF allows the estimate to become reasonably accurate over time as the number of updates increases. This estimation strategy is critical because without it, the pursuer would make suboptimal heading decisions based on inaccurate data, potentially allowing the evader to win the game. The authors verified this approach experimentally on mobile robots, showing that the pursuer successfully intercepted the evader even with noisy readings within a real-time loop of 0.2 seconds.",
+      "chunks": [
+        {
+          "chunk_id": "mohanan_2020/4.3/4",
+          "text": "It is worth noting that the evader velocity is a constant and is only corrupted by measurement noise. Hence, the estimates V^ˆ e(k) becomes reasonably accurate for large values of k .\nNote the marginal distribution for the evader’s coordinates is xe(k) x ˆ e(k) ∼ N ˆ , P 11 . (33) ye(k) ye(k)",
+          "score": 0.841265082359314,
+          "path": "4. Dynamics of the TGP > 4.3. The Extended Kalman Filter",
+          "title": "The Target Guarding Problem: A real time solution for noise corrupted measurements",
+          "paper_id": "mohanan_2020",
+          "prev_id": "mohanan_2020/4.3/3",
+          "section_id": "4.3",
+          "next_id": "mohanan_2020/4.4/0"
+        },
+        {
+          "chunk_id": "mohanan_2020/4.2/2",
+          "text": "where ( xe ( k ), ye ( k )) and Ve ( k ) are the coordinates and speed of evader at time instant ’ k ’ and dT is the sampling time. The process noises w 1 , w 2 are assumed to be white with a covariance matrix Q . The process noises model the errors induced due to nonzero translation speeds of robots while rotation. As the speed of the players are assumed to be a constant, no process noise was introduced to the state Ve ( k ).\nPursuer measurements of the evader’s location ( xe ( k ), ye ( k )) and speed Ve ( k ) are given by Z(k) = CX (k) + (v 1 v 2 v 3 )^t (16)\nwhere\nX (k) = (xe(k) ye(k) Ve(k))t , (17)\nC is an identity matrix, and v 1 , v 2 , v 3 are assumed to be i.i.d Gaussian noise with a covariance matrix\nR = diag σ 2 x , σ 2 y , σ 2 v . (18)\nHere diag(v) denotes a diagonal matrix with elements of the vector v along the diagonal.",
+          "score": 0.813086748123169,
+          "path": "4. Dynamics of the TGP > 4.2. The evader dynamics",
+          "next_id": "mohanan_2020/4.2/3",
+          "prev_id": "mohanan_2020/4.2/1",
+          "paper_id": "mohanan_2020",
+          "section_id": "4.2",
+          "title": "The Target Guarding Problem: A real time solution for noise corrupted measurements"
+        },
+        {
+          "chunk_id": "mohanan_2020/7/0",
+          "text": "The proposed algorithm is now validated on a real-time test bed and the results are presented. The game statistics of the experiment is tabulated in Table 2.\nThe path of both the evader and the pursuer, as recorded by the experimental set-up, is shown in Fig. 6. It is observed that inspite of the noisy readings of the evader’s position and velocity, the pursuer is able to intercept the evader before the target is attacked. The experiment proves the reliability of the strategy designed to estimate the evader’s position and speed under noisy conditions.\nInterested readers can see the videos showing the experimental demonstration at YouTube links [18] (noise free game) and [19,20] (game with noisy data).\nNote that the entire sequence of operations from sampling till execution of the pursuer strategy was executed successfully within a loop time of 0.2 seconds. Thus, the proposed algorithm can be deployed on real time systems.",
+          "score": 0.8060016632080078,
+          "title": "The Target Guarding Problem: A real time solution for noise corrupted measurements",
+          "prev_id": "mohanan_2020/6/0",
+          "path": "7. Experimental results",
+          "paper_id": "mohanan_2020",
+          "next_id": "mohanan_2020/8/0",
+          "section_id": "7"
+        },
+        {
+          "chunk_id": "mohanan_2020/1/3",
+          "text": "For acquiring the position and speed data of the players, sensors such as GPS or RADARs are used. One of the disadvantages of these sensors is that their measurements are very noisy, [29,32]. If the noisy data is used for the COIP law, the heading angles so derived for the players would not be optimal. This work derives a computable strategy for the pursuer in the TGP, when the evader data is noise corrupted. The strategy is then experimentally verified on a test bed consisting of mobile robots.",
+          "score": 0.7969198226928711,
+          "path": "1. Introduction",
+          "prev_id": "mohanan_2020/1/2",
+          "section_id": "1",
+          "paper_id": "mohanan_2020",
+          "title": "The Target Guarding Problem: A real time solution for noise corrupted measurements",
+          "next_id": "mohanan_2020/1/4"
+        },
+        {
+          "chunk_id": "mohanan_2020/3/0",
+          "text": "It has been shown in [9] and [21], that if the pursuer deviates from his optimal strategy for a sufficiently long time, it could be possible for the evader to win the game, even if he starts from an initially disadvantaged position. This can happen due to a multiple reasons like corruption of sensor data. If the evader’s position and speed measurements are noise corrupted, the pursuer obtains inaccurate data to operate upon, causing an error in the calculation of the pursuer heading angle. This results in the pursuer path becoming sub optimal, eventually enabling the evader to win the game. Thus, it is important to analyze the TGP under noisy conditions.\nThe following are the main contributions of this work:\n- A dynamic model for the players when the evader data is corrupted by noise. This model includes an EKF to act upon the noisy evader data.\n- A strategy for the pursuer enabling effective decision making in real time.\n- Experimental verification of the real time strategy on a test bed consisting of mobile robots.\nThe following are the assumptions made throughout the rest of the paper:",
+          "score": 0.795989990234375,
+          "prev_id": "mohanan_2020/2/3",
+          "title": "The Target Guarding Problem: A real time solution for noise corrupted measurements",
+          "next_id": "mohanan_2020/3/1",
+          "paper_id": "mohanan_2020",
+          "path": "3. Problem statement and contributions",
+          "section_id": "3"
+        }
+      ],
+      "parts": {}
+    },
+    "agent": {
+      "answer": "The evader's position is estimated using an Extended Kalman Filter (EKF) that fuses noisy sensor readings with a model of constant velocity dynamics to produce increasingly accurate estimates over time. In general, this approach works by treating the evader's state as a set of variables—coordinates and speed—that evolve predictably but are corrupted by random noise in measurements. The system uses a mathematical filter to continuously update these estimates based on incoming data, effectively separating the true movement from the static errors introduced by imperfect sensors or robot motion. This matters because it allows a pursuer to track an evader reliably even when direct observations are unreliable, which is critical for real-time interception where decisions must be made within tight time constraints like 0.2 seconds. The method assumes the evader moves at a constant speed with only measurement noise affecting the data, simplifying the prediction step while still correcting for errors through the filter's recursive updates.",
+      "chunks": [
+        {
+          "chunk_id": "mohanan_2020/4.3/4",
+          "text": "It is worth noting that the evader velocity is a constant and is only corrupted by measurement noise. Hence, the estimates V^ˆ e(k) becomes reasonably accurate for large values of k .\nNote the marginal distribution for the evader’s coordinates is xe(k) x ˆ e(k) ∼ N ˆ , P 11 . (33) ye(k) ye(k)",
+          "score": 0.8570582866668701,
+          "paper_id": "mohanan_2020",
+          "section_id": "4.3",
+          "next_id": "mohanan_2020/4.4/0",
+          "prev_id": "mohanan_2020/4.3/3",
+          "path": "4. Dynamics of the TGP > 4.3. The Extended Kalman Filter",
+          "title": "The Target Guarding Problem: A real time solution for noise corrupted measurements",
+          "rank": 0
+        },
+        {
+          "chunk_id": "mohanan_2020/4.2/2",
+          "text": "where ( xe ( k ), ye ( k )) and Ve ( k ) are the coordinates and speed of evader at time instant ’ k ’ and dT is the sampling time. The process noises w 1 , w 2 are assumed to be white with a covariance matrix Q . The process noises model the errors induced due to nonzero translation speeds of robots while rotation. As the speed of the players are assumed to be a constant, no process noise was introduced to the state Ve ( k ).\nPursuer measurements of the evader’s location ( xe ( k ), ye ( k )) and speed Ve ( k ) are given by Z(k) = CX (k) + (v 1 v 2 v 3 )^t (16)\nwhere\nX (k) = (xe(k) ye(k) Ve(k))t , (17)\nC is an identity matrix, and v 1 , v 2 , v 3 are assumed to be i.i.d Gaussian noise with a covariance matrix\nR = diag σ 2 x , σ 2 y , σ 2 v . (18)\nHere diag(v) denotes a diagonal matrix with elements of the vector v along the diagonal.",
+          "score": 0.829164445400238,
+          "paper_id": "mohanan_2020",
+          "next_id": "mohanan_2020/4.2/3",
+          "section_id": "4.2",
+          "prev_id": "mohanan_2020/4.2/1",
+          "title": "The Target Guarding Problem: A real time solution for noise corrupted measurements",
+          "path": "4. Dynamics of the TGP > 4.2. The evader dynamics",
+          "rank": 1
+        },
+        {
+          "chunk_id": "mohanan_2020/7/0",
+          "text": "The proposed algorithm is now validated on a real-time test bed and the results are presented. The game statistics of the experiment is tabulated in Table 2.\nThe path of both the evader and the pursuer, as recorded by the experimental set-up, is shown in Fig. 6. It is observed that inspite of the noisy readings of the evader’s position and velocity, the pursuer is able to intercept the evader before the target is attacked. The experiment proves the reliability of the strategy designed to estimate the evader’s position and speed under noisy conditions.\nInterested readers can see the videos showing the experimental demonstration at YouTube links [18] (noise free game) and [19,20] (game with noisy data).\nNote that the entire sequence of operations from sampling till execution of the pursuer strategy was executed successfully within a loop time of 0.2 seconds. Thus, the proposed algorithm can be deployed on real time systems.",
+          "score": 0.8290660381317139,
+          "section_id": "7",
+          "next_id": "mohanan_2020/8/0",
+          "path": "7. Experimental results",
+          "prev_id": "mohanan_2020/6/0",
+          "title": "The Target Guarding Problem: A real time solution for noise corrupted measurements",
+          "paper_id": "mohanan_2020",
+          "rank": 2
+        }
+      ],
+      "steps": 2,
+      "parts": {},
+      "trace": "PLAN\n  1. evader's position estimation\n  2. noisy measurements\n\nSTEP 1   available: find_papers\n  -> find_papers(query=\"evader's position estimation\")\n     found mohanan_2020, mohanan_2019, shima_2013\n  -> find_papers(query='noisy measurements')\n     found mohanan_2020, shima_2013, hexner_1979\n\nSTEP 2   available: find_papers, list_sections, search_chunks\n  -> search_chunks(query=\"evader's position estimation noisy measurements\", paper_id='mohanan_2020')\n     found mohanan_2020/4.3/4, mohanan_2020/4.2/2, mohanan_2020/7/0\n\nANSWERING from 3 of 3 passages found"
+    },
+    "plain_wide": {
+      "chunks": [
+        {
+          "chunk_id": "mohanan_2020/4.3/4",
+          "text": "It is worth noting that the evader velocity is a constant and is only corrupted by measurement noise. Hence, the estimates V^ˆ e(k) becomes reasonably accurate for large values of k .\nNote the marginal distribution for the evader’s coordinates is xe(k) x ˆ e(k) ∼ N ˆ , P 11 . (33) ye(k) ye(k)",
+          "score": 0.841265082359314,
+          "title": "The Target Guarding Problem: A real time solution for noise corrupted measurements",
+          "next_id": "mohanan_2020/4.4/0",
+          "path": "4. Dynamics of the TGP > 4.3. The Extended Kalman Filter",
+          "prev_id": "mohanan_2020/4.3/3",
+          "paper_id": "mohanan_2020",
+          "section_id": "4.3"
+        },
+        {
+          "chunk_id": "mohanan_2020/4.2/2",
+          "text": "where ( xe ( k ), ye ( k )) and Ve ( k ) are the coordinates and speed of evader at time instant ’ k ’ and dT is the sampling time. The process noises w 1 , w 2 are assumed to be white with a covariance matrix Q . The process noises model the errors induced due to nonzero translation speeds of robots while rotation. As the speed of the players are assumed to be a constant, no process noise was introduced to the state Ve ( k ).\nPursuer measurements of the evader’s location ( xe ( k ), ye ( k )) and speed Ve ( k ) are given by Z(k) = CX (k) + (v 1 v 2 v 3 )^t (16)\nwhere\nX (k) = (xe(k) ye(k) Ve(k))t , (17)\nC is an identity matrix, and v 1 , v 2 , v 3 are assumed to be i.i.d Gaussian noise with a covariance matrix\nR = diag σ 2 x , σ 2 y , σ 2 v . (18)\nHere diag(v) denotes a diagonal matrix with elements of the vector v along the diagonal.",
+          "score": 0.813086748123169,
+          "path": "4. Dynamics of the TGP > 4.2. The evader dynamics",
+          "next_id": "mohanan_2020/4.2/3",
+          "paper_id": "mohanan_2020",
+          "title": "The Target Guarding Problem: A real time solution for noise corrupted measurements",
+          "prev_id": "mohanan_2020/4.2/1",
+          "section_id": "4.2"
+        },
+        {
+          "chunk_id": "mohanan_2020/7/0",
+          "text": "The proposed algorithm is now validated on a real-time test bed and the results are presented. The game statistics of the experiment is tabulated in Table 2.\nThe path of both the evader and the pursuer, as recorded by the experimental set-up, is shown in Fig. 6. It is observed that inspite of the noisy readings of the evader’s position and velocity, the pursuer is able to intercept the evader before the target is attacked. The experiment proves the reliability of the strategy designed to estimate the evader’s position and speed under noisy conditions.\nInterested readers can see the videos showing the experimental demonstration at YouTube links [18] (noise free game) and [19,20] (game with noisy data).\nNote that the entire sequence of operations from sampling till execution of the pursuer strategy was executed successfully within a loop time of 0.2 seconds. Thus, the proposed algorithm can be deployed on real time systems.",
+          "score": 0.8060016632080078,
+          "path": "7. Experimental results",
+          "next_id": "mohanan_2020/8/0",
+          "paper_id": "mohanan_2020",
+          "title": "The Target Guarding Problem: A real time solution for noise corrupted measurements",
+          "section_id": "7",
+          "prev_id": "mohanan_2020/6/0"
+        },
+        {
+          "chunk_id": "mohanan_2020/1/3",
+          "text": "For acquiring the position and speed data of the players, sensors such as GPS or RADARs are used. One of the disadvantages of these sensors is that their measurements are very noisy, [29,32]. If the noisy data is used for the COIP law, the heading angles so derived for the players would not be optimal. This work derives a computable strategy for the pursuer in the TGP, when the evader data is noise corrupted. The strategy is then experimentally verified on a test bed consisting of mobile robots.",
+          "score": 0.7969198226928711,
+          "next_id": "mohanan_2020/1/4",
+          "paper_id": "mohanan_2020",
+          "section_id": "1",
+          "path": "1. Introduction",
+          "prev_id": "mohanan_2020/1/2",
+          "title": "The Target Guarding Problem: A real time solution for noise corrupted measurements"
+        },
+        {
+          "chunk_id": "mohanan_2020/3/0",
+          "text": "It has been shown in [9] and [21], that if the pursuer deviates from his optimal strategy for a sufficiently long time, it could be possible for the evader to win the game, even if he starts from an initially disadvantaged position. This can happen due to a multiple reasons like corruption of sensor data. If the evader’s position and speed measurements are noise corrupted, the pursuer obtains inaccurate data to operate upon, causing an error in the calculation of the pursuer heading angle. This results in the pursuer path becoming sub optimal, eventually enabling the evader to win the game. Thus, it is important to analyze the TGP under noisy conditions.\nThe following are the main contributions of this work:\n- A dynamic model for the players when the evader data is corrupted by noise. This model includes an EKF to act upon the noisy evader data.\n- A strategy for the pursuer enabling effective decision making in real time.\n- Experimental verification of the real time strategy on a test bed consisting of mobile robots.\nThe following are the assumptions made throughout the rest of the paper:",
+          "score": 0.795989990234375,
+          "path": "3. Problem statement and contributions",
+          "title": "The Target Guarding Problem: A real time solution for noise corrupted measurements",
+          "section_id": "3",
+          "next_id": "mohanan_2020/3/1",
+          "prev_id": "mohanan_2020/2/3",
+          "paper_id": "mohanan_2020"
+        },
+        {
+          "chunk_id": "mohanan_2020/4.2/3",
+          "text": "Note that θ e ( k ), as given in (7), is a function of ( xI ( k ), yI ( k )), which is a function of ( xc ( k ), yc ( k )) and Rc ( k ), and these, in turn are functions of ( xp ( k ), yp ( k )) as given by Eqs. (2) and (4). Since the relationship between θ e ( k ) and ( xp ( k ), yp ( k )) is non-linear, an Extended Kalman Filter is necessary for state estimation.",
+          "score": 0.7913537621498108,
+          "paper_id": "mohanan_2020",
+          "next_id": "mohanan_2020/4.3/0",
+          "prev_id": "mohanan_2020/4.2/2",
+          "title": "The Target Guarding Problem: A real time solution for noise corrupted measurements",
+          "section_id": "4.2",
+          "path": "4. Dynamics of the TGP > 4.2. The evader dynamics"
+        },
+        {
+          "chunk_id": "mohanan_2020/5/0",
+          "text": "The proposed real time method is now put to test through simulations. The simulations are carried out using MATLAB, on an Intel i7 processor running at 3.4GHz.\nFig. 4. Simulated plot of pursuer’s and evader’s paths.\nThe simulation results of the experiment are shown in Fig. 4. The trajectories of both the pursuer and the evader are shown, with the evader data measurements being corrupted by noise. The simulation parameters and the statistics of the simulated game are tabulated in Table 1. Note that, the robots are assumed to have finite dimensions (non-point robots), and hence interception is defined to occur when the pursuer reaches within a small distance from the evader (approximately 8cms distance from each other, as measured from the centres).",
+          "score": 0.7848681807518005,
+          "prev_id": "mohanan_2020/4.5/2",
+          "next_id": "mohanan_2020/5/1",
+          "title": "The Target Guarding Problem: A real time solution for noise corrupted measurements",
+          "paper_id": "mohanan_2020",
+          "path": "5. Simulation results and tuning of EKF",
+          "section_id": "5"
+        },
+        {
+          "chunk_id": "mohanan_2020/Abstract/0",
+          "text": "The target guarding problem (TGP) comprises two players, an evader and a pursuer. The evader tries to reach a stationary target while avoiding the pursuer, and the pursuer tries to intercept the evader before the target is reached. Optimal strategies for the TGP have been studied in detail. These strategies assume the availability of noise-free measurements of positions and speeds of the respective players. The pursuer may lose the game from a position of advantage du to lack of perfect data. In this work, a strategy is derived for the pursuer when the evader’s position and speed measurements are corrupted by noise. A non-linear state space model is developed for the evader’s maneuver. An Extended Kalman filter is then designed to estimate the evader’s position and speed. This estimated data is used for calculating the probability of the target falling within the dominance regions of the pursuer or the evader. Based on this, a real time strategy is designed for the pursuer. Performance of this strategy is simulated and also validated through experiments conducted on a test-bed consisting of mobile robots. © 2019 European Control Association. Published by Elsevier Ltd. All rights reserved.",
+          "score": 0.7806713581085205,
+          "section_id": "Abstract",
+          "next_id": "mohanan_2020/1/0",
+          "prev_id": "",
+          "path": "Abstract",
+          "title": "The Target Guarding Problem: A real time solution for noise corrupted measurements",
+          "paper_id": "mohanan_2020"
+        },
+        {
+          "chunk_id": "mohanan_2020/Appendix C/2",
+          "text": "∂G ∂θe = V (dt)( − sinθ ) ≈ 0 (C.8) ∂ye ∂ye\nAll the other non-diagonal elements also reduce to zero approximately. Thus, A ≈ I , (where I is the 3x3 identity matrix), when the evader is at some distance away from the target.",
+          "score": 0.7742142677307129,
+          "path": "Appendix C. Transfer matrix for the evader dynamics",
+          "section_id": "Appendix C",
+          "paper_id": "mohanan_2020",
+          "prev_id": "mohanan_2020/Appendix C/1",
+          "title": "The Target Guarding Problem: A real time solution for noise corrupted measurements",
+          "next_id": ""
+        },
+        {
+          "chunk_id": "mohanan_2020/3/1",
+          "text": "- The evader always gets perfect data of the position of the pursuer and plays optimally at every instant whereas pursuer gets noise corrupted data of evader’s position and speed, and thus plays sub-optimally.\n- The target T lies within the pursuer’s dominance region at the start of the game, guaranteeing the existence of an interception solution ( P being able to intercept E and win the game).\n- The target T is assumed to be a point target.",
+          "score": 0.7737044095993042,
+          "section_id": "3",
+          "path": "3. Problem statement and contributions",
+          "next_id": "mohanan_2020/4.1/0",
+          "prev_id": "mohanan_2020/3/0",
+          "paper_id": "mohanan_2020",
+          "title": "The Target Guarding Problem: A real time solution for noise corrupted measurements"
+        }
+      ],
+      "parts": {}
+    },
+    "chain": {
+      "answer": "The evader's position is estimated using an Extended Kalman Filter (EKF) to filter out Gaussian noise from raw sensor measurements like GPS or radar data. In general, this method works by modeling the system dynamics and updating estimates based on noisy observations to produce a more accurate probability distribution of the evader's location. The paper states that while raw measurements are corrupted by Gaussian noise with specific covariance matrices, the EKF allows the estimate to become reasonably accurate over time as the number of updates increases. This estimation strategy is critical because without it, the pursuer would make suboptimal heading decisions based on inaccurate data, potentially allowing the evader to win the game. The authors verified this approach experimentally on mobile robots, showing that the pursuer successfully intercepted the evader even with noisy readings within a real-time loop of 0.2 seconds. [mohanan_2020, Section 1], [mohanan_2020, Section 3], [mohanan_2020, Section 4.2], [mohanan_2020, Section 4.3], [mohanan_2020, Section 7]",
+      "chunks": [
+        {
+          "chunk_id": "mohanan_2020/4.3/4",
+          "text": "It is worth noting that the evader velocity is a constant and is only corrupted by measurement noise. Hence, the estimates V^ˆ e(k) becomes reasonably accurate for large values of k .\nNote the marginal distribution for the evader’s coordinates is xe(k) x ˆ e(k) ∼ N ˆ , P 11 . (33) ye(k) ye(k)",
+          "score": 0.841265082359314,
+          "next_id": "mohanan_2020/4.4/0",
+          "title": "The Target Guarding Problem: A real time solution for noise corrupted measurements",
+          "prev_id": "mohanan_2020/4.3/3",
+          "section_id": "4.3",
+          "path": "4. Dynamics of the TGP > 4.3. The Extended Kalman Filter",
+          "paper_id": "mohanan_2020",
+          "rank": 0
+        },
+        {
+          "chunk_id": "mohanan_2020/4.2/2",
+          "text": "where ( xe ( k ), ye ( k )) and Ve ( k ) are the coordinates and speed of evader at time instant ’ k ’ and dT is the sampling time. The process noises w 1 , w 2 are assumed to be white with a covariance matrix Q . The process noises model the errors induced due to nonzero translation speeds of robots while rotation. As the speed of the players are assumed to be a constant, no process noise was introduced to the state Ve ( k ).\nPursuer measurements of the evader’s location ( xe ( k ), ye ( k )) and speed Ve ( k ) are given by Z(k) = CX (k) + (v 1 v 2 v 3 )^t (16)\nwhere\nX (k) = (xe(k) ye(k) Ve(k))t , (17)\nC is an identity matrix, and v 1 , v 2 , v 3 are assumed to be i.i.d Gaussian noise with a covariance matrix\nR = diag σ 2 x , σ 2 y , σ 2 v . (18)\nHere diag(v) denotes a diagonal matrix with elements of the vector v along the diagonal.",
+          "score": 0.813086748123169,
+          "path": "4. Dynamics of the TGP > 4.2. The evader dynamics",
+          "next_id": "mohanan_2020/4.2/3",
+          "prev_id": "mohanan_2020/4.2/1",
+          "paper_id": "mohanan_2020",
+          "section_id": "4.2",
+          "title": "The Target Guarding Problem: A real time solution for noise corrupted measurements",
+          "rank": 1
+        },
+        {
+          "chunk_id": "mohanan_2020/7/0",
+          "text": "The proposed algorithm is now validated on a real-time test bed and the results are presented. The game statistics of the experiment is tabulated in Table 2.\nThe path of both the evader and the pursuer, as recorded by the experimental set-up, is shown in Fig. 6. It is observed that inspite of the noisy readings of the evader’s position and velocity, the pursuer is able to intercept the evader before the target is attacked. The experiment proves the reliability of the strategy designed to estimate the evader’s position and speed under noisy conditions.\nInterested readers can see the videos showing the experimental demonstration at YouTube links [18] (noise free game) and [19,20] (game with noisy data).\nNote that the entire sequence of operations from sampling till execution of the pursuer strategy was executed successfully within a loop time of 0.2 seconds. Thus, the proposed algorithm can be deployed on real time systems.",
+          "score": 0.8060016632080078,
+          "section_id": "7",
+          "path": "7. Experimental results",
+          "paper_id": "mohanan_2020",
+          "prev_id": "mohanan_2020/6/0",
+          "title": "The Target Guarding Problem: A real time solution for noise corrupted measurements",
+          "next_id": "mohanan_2020/8/0",
+          "rank": 2
+        },
+        {
+          "chunk_id": "mohanan_2020/1/3",
+          "text": "For acquiring the position and speed data of the players, sensors such as GPS or RADARs are used. One of the disadvantages of these sensors is that their measurements are very noisy, [29,32]. If the noisy data is used for the COIP law, the heading angles so derived for the players would not be optimal. This work derives a computable strategy for the pursuer in the TGP, when the evader data is noise corrupted. The strategy is then experimentally verified on a test bed consisting of mobile robots.",
+          "score": 0.7969198226928711,
+          "path": "1. Introduction",
+          "next_id": "mohanan_2020/1/4",
+          "paper_id": "mohanan_2020",
+          "prev_id": "mohanan_2020/1/2",
+          "title": "The Target Guarding Problem: A real time solution for noise corrupted measurements",
+          "section_id": "1",
+          "rank": 3
+        },
+        {
+          "chunk_id": "mohanan_2020/3/0",
+          "text": "It has been shown in [9] and [21], that if the pursuer deviates from his optimal strategy for a sufficiently long time, it could be possible for the evader to win the game, even if he starts from an initially disadvantaged position. This can happen due to a multiple reasons like corruption of sensor data. If the evader’s position and speed measurements are noise corrupted, the pursuer obtains inaccurate data to operate upon, causing an error in the calculation of the pursuer heading angle. This results in the pursuer path becoming sub optimal, eventually enabling the evader to win the game. Thus, it is important to analyze the TGP under noisy conditions.\nThe following are the main contributions of this work:\n- A dynamic model for the players when the evader data is corrupted by noise. This model includes an EKF to act upon the noisy evader data.\n- A strategy for the pursuer enabling effective decision making in real time.\n- Experimental verification of the real time strategy on a test bed consisting of mobile robots.\nThe following are the assumptions made throughout the rest of the paper:",
+          "score": 0.795989990234375,
+          "title": "The Target Guarding Problem: A real time solution for noise corrupted measurements",
+          "path": "3. Problem statement and contributions",
+          "paper_id": "mohanan_2020",
+          "prev_id": "mohanan_2020/2/3",
+          "section_id": "3",
+          "next_id": "mohanan_2020/3/1",
+          "rank": 4
+        }
+      ],
+      "problems": [],
+      "trace": "PLAN\n  1. evader's position estimation\n  2. noisy measurements\n\nFIND PAPERS\n  evader's position estimation: mohanan_2020, mohanan_2019, shima_2013\n  noisy measurements: mohanan_2020, shima_2013, hexner_1979\n\nSEARCH\n  mohanan_2020: mohanan_2020/4.3/4, mohanan_2020/4.2/2, mohanan_2020/7/0, mohanan_2020/1/3, mohanan_2020/3/0\n\nANSWER from 5 of 5 passages found\n\nCHECK failed\n  - The answer has no citations. Every claim about a paper needs one, for example [lee_2024, Section IV-B].\n\nANSWER from 5 of 5 passages found\n\nCHECK passed",
+      "parts": {}
+    }
+  }
+}

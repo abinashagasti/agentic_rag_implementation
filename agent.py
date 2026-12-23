@@ -1,14 +1,15 @@
-"""The agentic RAG: an LLM that decides, step by step, what to look up next.
+"""The agentic RAG: an LLM that plans, then decides step by step what to look up.
 
-    START -> select_tools -> agent --(tool call)--> run_tools
-                  ^            |                        |
-                  |            | enough evidence        | steps left?
-                  |            v                        |
-                  |          answer <------- no --------+
-                  +-------------------- yes ------------+
+    START -> plan -> run_tools -> select_tools -> agent -> answer -> END
+                         ^                          |
+                         +-------- tool call -------+
 
-Plain RAG searches once and must live with the result. Here the LLM sees what it
-found and can search again, in another paper or with other words.
+    The agent moves on to answer when it has enough evidence. run_tools goes
+    straight to answer when no rounds are left.
+
+Plain RAG searches once and must live with the result. Here the question is first
+split into parts, so that none is forgotten. Then the LLM sees what it found and
+can search again, in another paper or with other words.
 
 The nodes never call each other. Each one reads the shared State and returns the
 fields it changed, and LangGraph passes the State on to the next node. That is
@@ -24,6 +25,7 @@ from typing import Annotated, TypedDict
 from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
 from langgraph.graph import END, START, StateGraph
 from langgraph.graph.message import add_messages
+from pydantic import BaseModel, Field
 
 from llm import TOOL_CALL_ERRORS, get_llm
 from rag import answer_from_chunks
@@ -31,14 +33,29 @@ from tools import TOOLS, available_tools, learned_from
 
 MAX_STEPS = 6      # tool rounds per question (the free tier is limited)
 MAX_EVIDENCE = 10  # passages given to the answer step
+MAX_PARTS = 4      # parts that a question can be split into
+
+PLAN_PROMPT = f"""You plan a search through a collection of research papers.
+
+Split the question into the topics that must be looked up separately, at most {MAX_PARTS}:
+- A question that compares or combines several papers: one topic for each paper.
+- A question about one paper or one fact: a single topic. Do not split it further.
+
+Example: "How do the papers on drone landing and on robot grasping test their methods?"
+Topics: "drone landing", "robot grasping"
+
+Write each topic as a short search phrase that describes what the paper is about,
+using the question's own words. Do not answer the question."""
 
 AGENT_PROMPT = """You collect evidence from research papers to answer a question.
 You do not write the answer: another step does that, from the passages you find.
 
-Work from coarse to fine:
-1. Find the relevant papers by topic.
-2. Search each relevant paper as a whole, giving only its paper_id. If the question
-   needs several papers, do this for every one of them before going deeper.
+The question has been split into parts, and the papers for each part were looked up.
+Continue from coarse to fine:
+1. For each part, choose the paper that fits it. The best match is listed first. If
+   none fits, use find_papers again with other words.
+2. Search each chosen paper as a whole, giving only its paper_id. Do this for every
+   part before going deeper into any of them.
 3. Only if a paper's passages do not answer the question, go deeper: list its
    sections and search the best one, or use other words. Never repeat a search.
 
@@ -50,9 +67,15 @@ Your rounds are limited. Stop as soon as every part of the question is covered:
 reply with only DONE."""
 
 
+class Plan(BaseModel):
+    """The form that the LLM fills in when it plans."""
+    topics: list[str] = Field(description="Short search phrases, one per topic")
+
+
 class State(TypedDict):
     """Everything the steps share."""
     question: str
+    plan: dict[str, list[str]]  # part of the question -> papers found, best first
     messages: Annotated[list, add_messages]  # add_messages appends, not replaces
     known: set[str]            # kinds of information found so far (see tool graph)
     tools: list[str]           # tools the agent may use in this round
@@ -61,6 +84,22 @@ class State(TypedDict):
 
 
 # --- Nodes -------------------------------------------------------------------
+
+def plan(state: State) -> dict:
+    """Split the question into parts, and request a paper lookup for each one.
+
+    The LLM only names the parts. Our code writes the find_papers calls, so no part
+    can be skipped. run_tools then runs them like any other tool calls.
+    """
+    parts = split_question(state["question"])
+    calls = [{"name": "find_papers", "args": {"query": part}, "id": f"plan_{number}"}
+             for number, part in enumerate(parts, 1)]
+    return {
+        "plan": {part: [] for part in parts},
+        "tools": ["find_papers"],
+        "messages": [AIMessage("", tool_calls=calls)],
+    }
+
 
 def select_tools(state: State) -> dict:
     """Search the tool graph for the tools that can be used now. No LLM."""
@@ -91,6 +130,7 @@ def run_tools(state: State) -> dict:
     print(f"\nSTEP {step}   available: {', '.join(state['tools'])}")
 
     messages, known, evidence = [], set(state["known"]), dict(state["evidence"])
+    parts = dict(state["plan"])
     for call in state["messages"][-1].tool_calls:
         result = TOOLS[call["name"]].invoke(call)
         messages.append(result)
@@ -101,11 +141,14 @@ def run_tools(state: State) -> dict:
 
         if result.artifact:
             known |= learned_from(call["name"])
+        if call["name"] == "find_papers" and call["args"].get("query") in parts:
+            parts[call["args"]["query"]] = [p["paper_id"] for p in result.artifact or []]
         if call["name"] in ("search_chunks", "expand_context"):
             for rank, chunk in enumerate(result.artifact or []):
                 evidence.setdefault(chunk["chunk_id"], {**chunk, "rank": rank})
 
-    return {"messages": messages, "known": known, "evidence": evidence, "steps": step}
+    return {"messages": messages, "plan": parts, "known": known, "evidence": evidence,
+            "steps": step}
 
 
 def answer(state: State) -> dict:
@@ -117,11 +160,35 @@ def answer(state: State) -> dict:
 
 # --- Helpers -----------------------------------------------------------------
 
+def split_question(question: str) -> list[str]:
+    """Ask the LLM which topics must be looked up. Also used by chain_agent.py."""
+    try:
+        reply = get_llm().with_structured_output(Plan).invoke(
+            [SystemMessage(PLAN_PROMPT), HumanMessage(question)])
+        topics = reply.topics if reply else []
+    except (*TOOL_CALL_ERRORS, ValueError) as error:  # ValueError: not a valid Plan
+        print(f"  ! The plan was rejected: {str(error)[:150]}")
+        topics = []
+
+    # Drop empty and repeated topics. Without a usable plan, use the whole question.
+    topics = list(dict.fromkeys(t.strip() for t in topics if t.strip()))[:MAX_PARTS]
+    parts = topics or [question]
+    print("PLAN")
+    for number, part in enumerate(parts, 1):
+        print(f"  {number}. {part}")
+    return parts
+
+
 def progress_note(state: State) -> str:
-    """Tell the LLM where it stands: rounds left, and passages found per paper."""
+    """Tell the LLM where it stands: rounds left, and what was found for each part."""
     per_paper = Counter(chunk["paper_id"] for chunk in state["evidence"].values())
+    lines = [f"Rounds left: {MAX_STEPS - state['steps']}."]
+    for number, (part, papers) in enumerate(state["plan"].items(), 1):
+        best = papers[0] if papers else "none"
+        lines.append(f"Part {number} ({part}): best match {best}, "
+                     f"passages from it so far: {per_paper[best]}.")
     found = ", ".join(f"{paper} ({n})" for paper, n in per_paper.items()) or "none"
-    return f"Rounds left: {MAX_STEPS - state['steps']}. Passages found so far: {found}."
+    return "\n".join(lines + [f"All passages found so far: {found}."])
 
 
 def summarise(tool_name: str, result) -> str:
@@ -155,10 +222,11 @@ def after_tools(state: State) -> str:
 
 def build_agent():
     graph = StateGraph(State)
-    for node in (select_tools, agent, run_tools, answer):
+    for node in (plan, select_tools, agent, run_tools, answer):
         graph.add_node(node.__name__, node)
 
-    graph.add_edge(START, "select_tools")
+    graph.add_edge(START, "plan")
+    graph.add_edge("plan", "run_tools")
     graph.add_edge("select_tools", "agent")
     graph.add_conditional_edges("agent", after_agent, ["run_tools", "answer"])
     graph.add_conditional_edges("run_tools", after_tools, ["select_tools", "answer"])
@@ -170,6 +238,7 @@ def agentic_rag(question: str) -> dict:
     """Run the agent. Returns the answer and the chunks used, like plain_rag."""
     final = build_agent().invoke({
         "question": question,
+        "plan": {},
         "messages": [SystemMessage(AGENT_PROMPT), HumanMessage(question)],
         "known": {"question"},
         "tools": [],
